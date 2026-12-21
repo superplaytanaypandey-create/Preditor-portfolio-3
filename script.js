@@ -412,3 +412,137 @@ document.addEventListener("DOMContentLoaded", () => {
   console.log("%c PREDITOR / P ", "background:#fff;color:#000;padding:8px;font-weight:bold;");
   console.log("PREDITOR SYSTEM INITIALIZED.");
 });
+
+/* =====================================
+   PREDITOR AI — CHAT CONNECTION
+===================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const launcher = document.getElementById("aiLauncher");
+  const chatWindow = document.getElementById("aiWindow");
+  const closeButton = document.getElementById("aiClose");
+  const chatForm = document.getElementById("aiForm");
+  const chatInput = document.getElementById("aiInput");
+  const sendButton = document.getElementById("aiSend");
+  const messagesBox = document.getElementById("aiMessages");
+
+  if (
+    !launcher ||
+    !chatWindow ||
+    !closeButton ||
+    !chatForm ||
+    !chatInput ||
+    !sendButton ||
+    !messagesBox
+  ) {
+    console.error("PREDITOR AI: Chat elements not found.");
+    return;
+  }
+
+  const conversation = [];
+
+  function addMessage(role, message) {
+    const bubble = document.createElement("div");
+    bubble.className =
+      "ai-message " + (role === "user" ? "ai-user" : "ai-bot");
+
+    const heading = document.createElement("strong");
+    heading.textContent =
+      role === "user" ? "YOU" : "PREDITOR AI";
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = message;
+
+    bubble.append(heading, paragraph);
+    messagesBox.appendChild(bubble);
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+  }
+
+  launcher.addEventListener("click", () => {
+    chatWindow.hidden = false;
+    launcher.setAttribute("aria-expanded", "true");
+    chatInput.focus();
+  });
+
+  closeButton.addEventListener("click", () => {
+    chatWindow.hidden = true;
+    launcher.setAttribute("aria-expanded", "false");
+  });
+
+  chatForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const message = chatInput.value.trim();
+
+    if (!message || sendButton.disabled) return;
+
+    addMessage("user", message);
+
+    conversation.push({
+      role: "user",
+      content: message
+    });
+
+    chatInput.value = "";
+    sendButton.disabled = true;
+    sendButton.textContent = "...";
+
+    const loadingBubble = document.createElement("div");
+    loadingBubble.className = "ai-message ai-bot";
+    loadingBubble.textContent = "PREDITOR AI is thinking...";
+    messagesBox.appendChild(loadingBubble);
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          messages: conversation.slice(-12)
+        })
+      });
+
+      const data = await response.json();
+
+      loadingBubble.remove();
+
+      if (!response.ok) {
+        throw new Error(
+          data.error || "AI service is currently unavailable."
+        );
+      }
+
+      if (!data.reply) {
+        throw new Error("PREDITOR AI returned an empty response.");
+      }
+
+      conversation.push({
+        role: "assistant",
+        content: data.reply
+      });
+
+      addMessage("assistant", data.reply);
+
+    } catch (error) {
+      loadingBubble.remove();
+
+      console.error("PREDITOR AI:", error);
+
+      addMessage(
+        "assistant",
+        "Connection error: " +
+        (error.message || "Please try again later.")
+      );
+
+    } finally {
+      sendButton.disabled = false;
+      sendButton.textContent = "SEND ↗";
+      chatInput.focus();
+    }
+  });
+
+  console.log("PREDITOR AI CHAT CONNECTED.");
+});
+
