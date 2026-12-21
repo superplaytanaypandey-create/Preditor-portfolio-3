@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,420 +5,166 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050809">
   <title>PREDITOR — Portfolio</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<main class="frame">
-
-  <!-- NAVIGATION -->
-  <nav class="dock" aria-label="Portfolio navigation">
-    <button class="nav active" data-page="home"><span>◆</span><em>home</em></button>
-    <button class="nav" data-page="music"><span>◉</span><em>music</em></button>
-    <button class="nav" data-page="projects"><span>▰</span><em>projects</em></button>
-    <button class="nav" data-page="journal"><span>▤</span><em>journal</em></button>
-    <button class="nav" data-page="more"><span>•••</span><em>more</em></button>
+  <nav class="navbar">
+    <a href="#" class="logo" data-goto="home">P.</a>
+    <div class="nav-links">
+      <button class="nav-btn active" data-goto="home">Home</button>
+      <button class="nav-btn" data-goto="music">Music</button>
+      <button class="nav-btn" data-goto="projects">Projects</button>
+      <button class="nav-btn" data-goto="journal">Journal</button>
+      <button class="nav-btn" data-goto="more">More</button>
+    </div>
   </nav>
 
-  <!-- HOME -->
-  <section class="page active" id="home">
-    <div class="home-wrap">
+  <main>
 
-      <div class="identity">
-        <div class="avatar"><span>P</span><i></i></div>
-        <div>
-          <h1>PREDITOR</h1>
-          <p>@preditor</p>
+    <!-- HOME -->
+    <section class="page active" id="home">
+      <div class="home-wrap">
+        <header class="page-heading">
+          <p>PREDITOR / PERSONAL SPACE</p>
+          <h1>Building my<br>own universe.</h1>
+          <p>Welcome to my digital world.</p>
+        </header>
+
+        <div class="now-card">
+          <div>
+            <strong>Currently focused on</strong>
+            <small>Building · Exploring · Creating</small>
+          </div>
+          <div class="equalizer">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
         </div>
       </div>
+    </section>
 
-      <p class="intro">
-        i'm PREDITOR — into gaming, building digital projects,
-        exploring tech, and creating things that stand out.
-        always working on something new.
-      </p>
+    <!-- MUSIC -->
+    <section class="page" id="music">
+      <header class="page-heading">
+        <h2>music.</h2>
+        <p>your sound. your atmosphere.</p>
+      </header>
 
-      <a class="pill-link" href="#more" data-goto="more">
-        ▣ &nbsp; commissions <span>→</span>
-      </a>
-
-      <div class="now-card">
-        <div>
-          <strong>Currently focused on</strong>
-          <small>Building · Exploring · Creating</small>
+      <div class="audio-player">
+        <div class="audio-top">
+          <span>PREDITOR / SPOTIFY</span>
+          <span class="audio-live">● CONNECTED</span>
         </div>
-        <div class="equalizer">
-          <i></i><i></i><i></i><i></i><i></i>
+
+        <div class="audio-art">
+          <div class="audio-art-inner">
+            <span>P.</span>
+            <small>PREDITOR SOUNDTRACK</small>
+          </div>
         </div>
-      </div>
 
-      <div class="clock" id="clock">00:00:00</div>
-
-    </div>
-  </section>
-
-  <!-- MUSIC -->
-  <section class="page" id="music">
-
-    <header class="page-heading">
-      <h2>music.</h2>
-      <p>your sound. your atmosphere.</p>
-    </header>
-
-    <div class="audio-player">
-
-      <div class="audio-top">
-        <span>PREDITOR / AUDIO</span>
-        <span class="audio-live">● LIVE SESSION</span>
-      </div>
-
-      <div class="audio-art">
-        <div class="audio-art-inner">
-          <span>P.</span>
-          <small>PREDITOR ORIGINAL AUDIO</small>
+        <div class="audio-track-info">
+          <div>
+            <h3>My Spotify Playlist</h3>
+            <p>YOUR PERSONAL COLLECTION</p>
+          </div>
+          <span class="audio-quality">SPOTIFY</span>
         </div>
-      </div>
 
-      <div class="audio-track-info">
-        <div>
-          <h3 id="audioTitle">Track 01</h3>
-          <p id="audioArtist">PREDITOR COLLECTION</p>
+        <div class="spotify-embed">
+          <iframe
+            style="border-radius:12px"
+            src="https://open.spotify.com/embed/playlist/4gZlJKfLSPCDIxbEzpjfBT?utm_source=generator&theme=0"
+            width="100%"
+            height="352"
+            frameborder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy">
+          </iframe>
         </div>
-        <span class="audio-quality">YOUTUBE</span>
-      </div>
 
-      <div class="audio-visualizer" id="audioVisualizer">
-        <i></i><i></i><i></i><i></i><i></i>
-        <i></i><i></i><i></i><i></i><i></i>
-        <i></i><i></i><i></i><i></i><i></i>
-        <i></i><i></i><i></i><i></i><i></i>
-        <i></i><i></i><i></i><i></i><i></i>
-        <i></i><i></i><i></i><i></i><i></i>
-      </div>
-
-      <div class="audio-controls">
-        <button type="button" id="audioPrev">|◀</button>
-        <button type="button" id="audioPlay">▶</button>
-        <button type="button" id="audioNext">▶|</button>
-      </div>
-
-      <div class="audio-youtube">
-        <iframe
-          id="youtubePlayer"
-          src="https://www.youtube-nocookie.com/embed/t2ZpWpcr5eE?enablejsapi=1"
-          title="PREDITOR Audio"
-          allow="autoplay; encrypted-media; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-      </div>
-
-      <div class="audio-bottom">
-        <span id="audioCount">01 / 05 TRACKS</span>
-        <span>PREDITOR © 2026</span>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section class="page" id="projects">
-
-    <header class="page-heading">
-      <h2>projects.</h2>
-      <p>things i've built and things i'm building.</p>
-    </header>
-
-    <div class="project-feature">
-
-      <div class="project-visual">
-        <div class="visual-window">
-          <span class="window-dots">● ● ●</span>
-          <b>PREDITOR LABS</b>
-          <small>digital experiments / 2026</small>
-          <div class="visual-lines"></div>
+        <div class="audio-bottom">
+          <span>YOUR PLAYLIST</span>
+          <span>PREDITOR © 2026</span>
         </div>
       </div>
+    </section>
 
-      <div class="project-title">
-        <div>
-          <h2 id="projectName">Personal Portfolio</h2>
-          <p id="projectYear">2026</p>
-        </div>
-        <div class="project-state">
-          <b id="projectStatus">In progress</b>
-          <small>project</small>
-        </div>
+    <!-- PROJECTS -->
+    <section class="page" id="projects">
+      <header class="page-heading">
+        <h2>projects.</h2>
+        <p>things I've built and things I'm building.</p>
+      </header>
+
+      <div class="project-card">
+        <span>01 / CURRENT PROJECT</span>
+        <h3>PREDITOR</h3>
+        <p>A personal digital space built with code and creativity.</p>
       </div>
+    </section>
 
-    </div>
+    <!-- JOURNAL -->
+    <section class="page" id="journal">
+      <header class="page-heading">
+        <h2>journal.</h2>
+        <p>thoughts, ideas and experiences.</p>
+      </header>
 
-    <div class="slider-controls">
-      <button id="prevProject" aria-label="Previous project">←</button>
-      <div id="dots" class="dots"></div>
-      <button id="nextProject" aria-label="Next project">→</button>
-    </div>
-
-    <p class="project-description" id="projectDescription">
-      A personal corner of the internet to share what I build,
-      what I like and what I'm exploring.
-    </p>
-
-    <div class="tech-list">
-      <div><b id="techOne">HTML</b><small>interface</small></div>
-      <div><b id="techTwo">CSS</b><small>visual design</small></div>
-    </div>
-
-    <div class="tags" id="projectTags">
-      <span>portfolio</span>
-      <span>web</span>
-      <span>design</span>
-    </div>
-
-  </section>
-
-  <!-- JOURNAL -->
-  <section class="page" id="journal">
-
-    <header class="page-heading">
-      <h2>journal.</h2>
-      <p>thoughts, updates and things in progress.</p>
-    </header>
-
-    <div class="more-grid">
-      <div class="more-card">
-        <span class="ghost-icon">✦</span>
-        <b>Coming soon</b>
-        <small>New entries in progress</small>
+      <div class="project-card">
+        <span>01 / NOTE</span>
+        <h3>THE BEGINNING.</h3>
+        <p>Every great idea starts somewhere.</p>
       </div>
-    </div>
+    </section>
 
-  </section>
+    <!-- MORE -->
+    <section class="page" id="more">
+      <header class="page-heading">
+        <h2>more.</h2>
+        <p>a little more about this space.</p>
+      </header>
 
-  <!-- MORE -->
-  <section class="page" id="more">
+      <div class="project-card">
+        <span>PREDITOR / INFO</span>
+        <h3>Designed to create.</h3>
+        <p>Personal portfolio · Digital experiments · 2026</p>
+      </div>
+    </section>
 
-    <header class="page-heading">
-      <h2>more</h2>
-      <p>everything else that didn't fit anywhere</p>
-    </header>
-
-    <div class="more-grid">
-
-      <a class="more-card" href="#" id="setupLink">
-        <span class="ghost-icon">▣</span>
-        <b>setup</b>
-        <small>gear & apps</small>
-      </a>
-
-      <a class="more-card" href="https://discord.com/" target="_blank" rel="noreferrer">
-        <span class="ghost-icon">◉</span>
-        <b>contact</b>
-        <small>say hi</small>
-      </a>
-
-      <a class="more-card wide" href="mailto:your-email@example.com">
-        <span class="ghost-icon">▱</span>
-        <b>commissions</b>
-        <small>work with me</small>
-      </a>
-
-    </div>
-
-    <div class="socials">
-      <a href="https://discord.com/" target="_blank" rel="noreferrer">DISCORD ↗</a>
-      <a href="https://instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a>
-      <a href="mailto:your-email@example.com">EMAIL ↗</a>
-    </div>
-
-  </section>
+  </main>
 
   <footer>
-    <span>PREDITOR © <span id="year"></span></span>
-    <span>BUILT DIFFERENT<span class="blue">.</span></span>
+    <span>PREDITOR.</span>
+    <span>© <span id="year"></span></span>
   </footer>
 
-</main>
+  <script>
+    // PAGE NAVIGATION
+    const navButtons = document.querySelectorAll("[data-goto]");
+    const pages = document.querySelectorAll(".page");
 
-<div class="toast" id="toast"></div>
+    navButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const target = button.dataset.goto;
 
-<script>
-/* PAGE NAVIGATION */
-const pages = document.querySelectorAll(".page");
-const navButtons = document.querySelectorAll(".nav");
+        pages.forEach(page => {
+          page.classList.toggle("active", page.id === target);
+        });
 
-function showPage(pageName) {
-  const target = document.getElementById(pageName);
+        document.querySelectorAll(".nav-btn").forEach(nav => {
+          nav.classList.toggle("active", nav.dataset.goto === target);
+        });
 
-  if (!target) return;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
 
-  pages.forEach(page => page.classList.remove("active"));
-  navButtons.forEach(button => button.classList.remove("active"));
-
-  target.classList.add("active");
-
-  const activeButton = document.querySelector(
-    '.nav[data-page="' + pageName + '"]'
-  );
-
-  if (activeButton) activeButton.classList.add("active");
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-navButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    showPage(button.dataset.page);
-  });
-});
-
-document.querySelectorAll("[data-goto]").forEach(link => {
-  link.addEventListener("click", event => {
-    event.preventDefault();
-    showPage(link.dataset.goto);
-  });
-});
-
-/* CLOCK */
-function updateClock() {
-  const clock = document.getElementById("clock");
-  if (clock) {
-    clock.textContent = new Date().toLocaleTimeString("en-GB");
-  }
-}
-
-updateClock();
-setInterval(updateClock, 1000);
-
-/* FOOTER YEAR */
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-/* PROJECT SLIDER */
-const projects = [
-  {
-    name: "Personal Portfolio",
-    year: "2026",
-    status: "In progress",
-    description: "A personal corner of the internet to share what I build, what I like and what I'm exploring.",
-    tech1: "HTML",
-    tech2: "CSS",
-    tags: ["portfolio", "web", "design"]
-  },
-  {
-    name: "PREDITOR Music",
-    year: "2026",
-    status: "In progress",
-    description: "A personal music experience built into the PREDITOR interface.",
-    tech1: "HTML",
-    tech2: "JavaScript",
-    tags: ["music", "audio", "web"]
-  }
-];
-
-let projectIndex = 0;
-
-function renderProject() {
-  const project = projects[projectIndex];
-
-  document.getElementById("projectName").textContent = project.name;
-  document.getElementById("projectYear").textContent = project.year;
-  document.getElementById("projectStatus").textContent = project.status;
-  document.getElementById("projectDescription").textContent = project.description;
-  document.getElementById("techOne").textContent = project.tech1;
-  document.getElementById("techTwo").textContent = project.tech2;
-
-  document.getElementById("projectTags").innerHTML =
-    project.tags.map(tag => "<span>" + tag + "</span>").join("");
-
-  document.getElementById("dots").innerHTML =
-    projects.map((project, index) =>
-      '<span style="opacity:' + (index === projectIndex ? "1" : ".35") + '">●</span>'
-    ).join("");
-}
-
-document.getElementById("prevProject").addEventListener("click", () => {
-  projectIndex = (projectIndex - 1 + projects.length) % projects.length;
-  renderProject();
-});
-
-document.getElementById("nextProject").addEventListener("click", () => {
-  projectIndex = (projectIndex + 1) % projects.length;
-  renderProject();
-});
-
-renderProject();
-
-/* YOUTUBE MUSIC PLAYER */
-const tracks = [
-  { id: "t2ZpWpcr5eE", title: "Track 01" },
-  { id: "P0HeG_jsOAw", title: "Track 02" },
-  { id: "iJI419sBieY", title: "Track 03" },
-  { id: "VykhQ76LIJQ", title: "Track 04" },
-  { id: "X5QfRE-Y74c", title: "Track 05" }
-];
-
-let currentTrack = 0;
-let playing = false;
-
-const youtubePlayer = document.getElementById("youtubePlayer");
-const playButton = document.getElementById("audioPlay");
-
-function loadTrack(autoPlay) {
-  const track = tracks[currentTrack];
-
-  youtubePlayer.src =
-    "https://www.youtube-nocookie.com/embed/" +
-    track.id +
-    "?enablejsapi=1&autoplay=" + (autoPlay ? "1" : "0");
-
-  document.getElementById("audioTitle").textContent = track.title;
-
-  document.getElementById("audioCount").textContent =
-    String(currentTrack + 1).padStart(2, "0") + " / 05 TRACKS";
-
-  playing = autoPlay;
-  playButton.textContent = playing ? "Ⅱ" : "▶";
-}
-
-document.getElementById("audioNext").addEventListener("click", () => {
-  currentTrack = (currentTrack + 1) % tracks.length;
-  loadTrack(true);
-});
-
-document.getElementById("audioPrev").addEventListener("click", () => {
-  currentTrack = (currentTrack - 1 + tracks.length) % tracks.length;
-  loadTrack(true);
-});
-
-playButton.addEventListener("click", () => {
-  youtubePlayer.contentWindow.postMessage(
-    JSON.stringify({
-      event: "command",
-      func: playing ? "pauseVideo" : "playVideo",
-      args: []
-    }),
-    "*"
-  );
-
-  playing = !playing;
-  playButton.textContent = playing ? "Ⅱ" : "▶";
-});
-
-/* SETUP LINK */
-document.getElementById("setupLink").addEventListener("click", event => {
-  event.preventDefault();
-  const toast = document.getElementById("toast");
-  toast.textContent = "Setup details coming soon.";
-  toast.classList.add("show");
-
-  setTimeout(() => toast.classList.remove("show"), 2500);
-});
-</script>
+    // FOOTER YEAR
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
 
 </body>
 </html>
