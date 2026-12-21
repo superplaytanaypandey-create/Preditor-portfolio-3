@@ -1,20 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050505">
-  <meta name="description" content="PREDITOR — Independent digital universe.">
-  <title>PREDITOR — Future System</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>PREDITOR — Future System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
-
 <body>
 
 <div class="background-grid"></div>
@@ -23,339 +18,332 @@
 <div class="noise"></div>
 
 <header class="topbar">
-  <a href="#home" class="brand" data-home>
-    <span class="brand-mark">P</span>
-    <span class="brand-name">PREDITOR<span class="brand-dot">.</span></span>
-  </a>
-
-  <div class="header-center">
-    <span class="live-dot"></span>
-    <span>SYSTEM OPERATIONAL</span>
-  </div>
-
-  <div class="header-right">
-    <span class="header-time" id="headerTime">00:00</span>
-    <span class="header-version">SYS / 03</span>
-  </div>
+<a href="#home" class="brand" data-home>
+<div class="brand-mark">P</div>
+<div class="brand-name">PREDITOR<span class="brand-dot">.</span></div>
+</a>
+<div class="header-center"><span class="live-dot"></span>SYSTEM OPERATIONAL</div>
+<div class="header-right"><span>LOCAL TIME</span><span class="header-time" id="headerTime">00:00</span></div>
 </header>
 
-<nav class="navigation" id="navigation">
-  <button class="nav-link active" data-page="home"><span>01</span> HOME</button>
-  <button class="nav-link" data-page="music"><span>02</span> MUSIC</button>
-  <button class="nav-link" data-page="projects"><span>03</span> PROJECTS</button>
-  <button class="nav-link" data-page="journal"><span>04</span> JOURNAL</button>
-  <button class="nav-link" data-page="about"><span>05</span> PROFILE</button>
-  <div class="nav-indicator">P / INTERFACE</div>
+<nav class="navigation">
+<button class="nav-link active" data-page="home"><span>01</span> HOME</button>
+<button class="nav-link" data-page="music"><span>02</span> MUSIC</button>
+<button class="nav-link" data-page="projects"><span>03</span> PROJECTS</button>
+<button class="nav-link" data-page="journal"><span>04</span> JOURNAL</button>
+<button class="nav-link" data-page="about"><span>05</span> PROFILE</button>
+<div class="nav-indicator">P / INTERFACE</div>
 </nav>
 
 <main class="main-content">
 
-  <!-- HOME -->
-  <section class="page active" id="home">
+<!-- HOME -->
+<section class="page active" id="home">
+<section class="hero">
+<div class="hero-meta"><span>INDEPENDENT DIGITAL CREATION</span><span>EST. 2026 / INDIA</span></div>
+<div class="hero-main">
+<div class="hero-copy">
+<p class="eyebrow">WELCOME TO THE SYSTEM_</p>
+<h1>THINK.<br>CREATE.<br><span>DOMINATE.</span></h1>
+<p class="hero-description">Building digital experiences, intelligent tools and creative systems. Always experimenting. Always shipping something new.</p>
+<button class="primary-button" data-open="projects">EXPLORE PROJECTS <span>↗</span></button>
+</div>
+<div class="hero-emblem">
+<div class="emblem-ring ring-one"></div>
+<div class="emblem-ring ring-two"></div>
+<div class="emblem-cross"></div>
+<div class="emblem-letter">P</div>
+<span class="emblem-caption">P / 001</span>
+</div>
+</div>
+<div class="hero-bottom"><span class="scroll-line"></span><span>SCROLL TO EXPLORE</span><span>DESIGNED TO BUILD</span></div>
+</section>
 
-    <div class="hero">
-      <div class="hero-meta">
-        <span>INDEPENDENT DIGITAL UNIVERSE</span>
-        <span>EST. 2026 / INDIA</span>
-      </div>
+<div class="section-label"><span>01 / SYSTEM OVERVIEW</span><span>LIVE DASHBOARD</span></div>
+<div class="dashboard-grid">
+<article class="feature-card card-large">
+<div class="card-top"><span>01 — IDENTITY</span><span class="card-status">● ACTIVE</span></div>
+<div class="identity-watermark">P</div>
+<div class="card-content">
+<p class="eyebrow">THE CREATIVE SYSTEM</p>
+<h2>Ideas into<br>digital reality.</h2>
+<p>Development / Design / Technology</p>
+<button class="text-button" data-open="about">ABOUT PREDITOR ↗</button>
+</div>
+</article>
 
-      <div class="hero-main">
-        <div class="hero-copy">
-          <p class="eyebrow">WELCOME TO THE SYSTEM</p>
-          <h1>THINK.<br>CREATE.<br><span>DOMINATE.</span></h1>
-          <p class="hero-description">
-            A digital identity built around creativity,
-            technology and imagination.
-          </p>
+<article class="feature-card focus-card">
+<div>
+<div class="card-top"><span>02 — CURRENT FOCUS</span><span>2026</span></div>
+<div class="focus-symbol">⌘</div>
+<h2>BUILD.<br>TEST.<br>REPEAT.</h2>
+<p>Turning concepts into functional projects.</p>
+</div>
+<div class="card-bottom"><span>CREATIVE MODE</span><span>ENABLED ↗</span></div>
+</article>
 
-          <button class="primary-button" data-open="projects">
-            EXPLORE THE UNIVERSE <span>↗</span>
-          </button>
-        </div>
+<article class="feature-card small-card">
+<div class="card-top"><span>03 — PROJECTS</span><span>EXPLORE</span></div>
+<div class="mini-art">◈</div>
+<h3>Digital<br>Experiments.</h3>
+<p>Explore the things being built.</p>
+<button class="text-button" data-open="projects">VIEW PROJECTS ↗</button>
+</article>
 
-        <div class="hero-emblem" aria-label="PREDITOR P emblem">
-          <div class="emblem-ring ring-one"></div>
-          <div class="emblem-ring ring-two"></div>
-          <div class="emblem-cross"></div>
-          <div class="emblem-letter">P</div>
-          <div class="emblem-caption">P / 001</div>
-        </div>
-      </div>
+<article class="feature-card small-card">
+<div class="card-top"><span>04 — CUSTOM WORK</span><span>OPEN</span></div>
+<div class="mini-art">✳</div>
+<h3>Your idea.<br>Our next build.</h3>
+<p>Have something in mind? Send a project request.</p>
+<button class="text-button" data-open="projects" data-project-destination="custom">REQUEST A BUILD ↗</button>
+</article>
+</div>
+<div class="system-strip"><span>STATUS: ONLINE</span><span>MODE: CREATIVE</span><span>VERSION: P / 2.0</span></div>
+</section>
 
-      <div class="hero-bottom">
-        <span>SCROLL THROUGH THE INTERFACE</span>
-        <span class="scroll-line"></span>
-        <span>DESIGNED TO BE DIFFERENT</span>
-      </div>
-    </div>
+<!-- MUSIC -->
+<section class="page" id="music">
+<header class="page-heading">
+<p class="eyebrow">02 / PERSONAL SOUNDSPACE</p>
+<h1>YOUR SOUND<span class="outline-text">.</span></h1>
+<p>A little atmosphere while building something different.</p>
+</header>
+<div class="music-banner">
+<div class="music-artwork"><div class="artwork-lines"></div><div class="artwork-p">P</div><span>PREDITOR / AUDIO SYSTEM</span></div>
+<div class="music-banner-copy">
+<p class="eyebrow">NOW ENTERING</p>
+<h2>THE<br>SOUNDSCAPE.</h2>
+<p>Music for focus, late-night ideas and long creative sessions. Enter the playlist and let the system run.</p>
+<div class="spotify-status"><i></i> SPOTIFY PLAYER CONNECTED</div>
+</div>
+</div>
+<div class="section-label"><span>PLAYLIST / 001</span><span>SPOTIFY EMBED</span></div>
+<div class="player-panel">
+<div class="player-heading"><div><p class="eyebrow">PREDITOR SELECTION</p><h2>Selected tracks.</h2></div><span class="player-index">AUDIO / 001</span></div>
+<iframe class="spotify-player" src="https://open.spotify.com/embed/playlist/4gZlJKfLSPCDIxbEzpjfBT?utm_source=generator" title="PREDITOR Spotify playlist" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+<a class="external-link" href="https://open.spotify.com/playlist/4gZlJKfLSPCDIxbEzpjfBT" target="_blank" rel="noopener noreferrer">OPEN PLAYLIST IN SPOTIFY ↗</a>
+</div>
+</section>
 
-    <div class="section-label">
-      <span>01 — DASHBOARD</span>
-      <span>YOUR DIGITAL SPACE</span>
-    </div>
+<!-- PROJECTS -->
+<section class="page" id="projects">
+<header class="page-heading">
+<p class="eyebrow">03 / WORKSPACE</p>
+<h1>THE PROJECTS<span class="outline-text">.</span></h1>
+<p>Explore current concepts or bring your own idea to the system.</p>
+</header>
 
-    <div class="dashboard-grid">
+<div class="project-tabs" role="tablist">
+<button class="project-tab active" data-project-tab="explore" role="tab" aria-selected="true"><span>01</span> EXPLORE</button>
+<button class="project-tab" data-project-tab="custom" role="tab" aria-selected="false"><span>02</span> CUSTOM BUILD</button>
+<button class="project-tab" data-project-tab="requests" role="tab" aria-selected="false"><span>03</span> MY REQUESTS <b id="requestCount">0</b></button>
+</div>
 
-      <article class="feature-card card-large">
-        <div class="card-top">
-          <span>01 / IDENTITY</span>
-          <span class="card-status">ACTIVE</span>
-        </div>
-        <div class="identity-watermark">P</div>
-        <div class="card-content">
-          <p class="eyebrow">THE CREATIVE SYSTEM</p>
-          <h2>More than<br>a portfolio.</h2>
-          <p>A personal universe. Built from ideas, shaped by design.</p>
-          <button class="text-button" data-open="about">DISCOVER PROFILE ↗</button>
-        </div>
-      </article>
+<!-- EXPLORE -->
+<div class="project-panel active" id="project-explore">
+<div class="section-label"><span>SELECTED WORK / CONCEPTS</span><span>PROJECT INDEX</span></div>
+<div class="project-grid">
 
-      <article class="feature-card focus-card">
-        <div class="card-top">
-          <span>02 / CURRENT MODE</span>
-          <span>2026</span>
-        </div>
-        <div class="focus-symbol">✳</div>
-        <h2>BUILDING<br>THE FUTURE.</h2>
-        <p>Learning. Creating. Improving.</p>
-        <div class="card-bottom">
-          <span>CREATIVE MODE</span>
-          <span>IN PROGRESS</span>
-        </div>
-      </article>
+<article class="project-card">
+<div class="project-top"><span>PROJECT / 001</span><span class="project-state">IN DEVELOPMENT</span></div>
+<div class="project-visual visual-one"><span class="project-p">P</span></div>
+<p class="eyebrow">SYSTEM / GAMING</p>
+<h2>PREDITOR MULTI LAUNCH</h2>
+<p>A launcher concept focused on a cleaner gaming workflow and account management.</p>
+<div class="project-footer"><span>ROBLOX / TOOL</span><span>01 ↗</span></div>
+</article>
 
-      <article class="feature-card small-card">
-        <div class="card-top">
-          <span>03 / AUDIO</span>
-          <span>♫</span>
-        </div>
-        <div class="mini-art">♫</div>
-        <h3>THE SOUND<br>OF PREDITOR.</h3>
-        <p>Your personal soundtrack.</p>
-        <button class="text-button" data-open="music">OPEN MUSIC ↗</button>
-      </article>
+<article class="project-card">
+<div class="project-top"><span>PROJECT / 002</span><span class="project-state">CREATIVE</span></div>
+<div class="project-visual visual-two"><span class="visual-symbol">⌘</span></div>
+<p class="eyebrow">DEVELOPMENT / AUTOMATION</p>
+<h2>DISCORD BOTS</h2>
+<p>Custom Discord bot concepts, server utilities and automation experiences.</p>
+<div class="project-footer"><span>DISCORD / BOT</span><span>02 ↗</span></div>
+</article>
 
-      <article class="feature-card small-card">
-        <div class="card-top">
-          <span>04 / CONNECTION</span>
-          <span>ONLINE</span>
-        </div>
-        <div class="mini-art discord-mini">D</div>
-        <h3>STAY<br>CONNECTED.</h3>
-        <p>Find PREDITOR on Discord.</p>
-        <button class="text-button" data-open="about">VIEW PROFILE ↗</button>
-      </article>
+<article class="project-card">
+<div class="project-top"><span>PROJECT / 003</span><span class="project-state">EXPERIMENTAL</span></div>
+<div class="project-visual visual-three"><span class="visual-symbol">⌕</span></div>
+<p class="eyebrow">RESEARCH / UTILITIES</p>
+<h2>NXT CYBER TOOLS</h2>
+<p>Exploring OSINT utilities, research tools and responsible cybersecurity projects.</p>
+<div class="project-footer"><span>CYBER / TOOLS</span><span>03 ↗</span></div>
+</article>
 
-    </div>
+<article class="project-card">
+<div class="project-top"><span>PROJECT / 004</span><span class="project-state">ONGOING</span></div>
+<div class="project-visual visual-four"><span class="visual-symbol">▣</span></div>
+<p class="eyebrow">WEB / INTERFACE</p>
+<h2>WEB APPLICATIONS</h2>
+<p>Responsive websites, dashboards and useful browser-based applications.</p>
+<div class="project-footer"><span>WEB / APPS</span><span>04 ↗</span></div>
+</article>
 
-    <div class="system-strip">
-      <span>DESIGNED WITH INTENTION</span>
-      <span>CREATED TO EVOLVE</span>
-      <span>PREDITOR © <span class="year"></span></span>
-    </div>
+<article class="project-card request-card">
+<div class="project-top"><span>PROJECT / 005</span><span class="project-state">OPEN FOR IDEAS</span></div>
+<div class="project-visual visual-five"><span class="visual-symbol">＋</span></div>
+<p class="eyebrow">YOUR IDEA / NEXT BUILD</p>
+<h2>YOUR PROJECT</h2>
+<p>Got an idea that doesn't fit into these categories? Describe it and request a custom build.</p>
+<div class="project-footer"><button class="inline-project-link" data-project-destination="custom">START A REQUEST ↗</button><span>05</span></div>
+</article>
 
-  </section>
+</div>
+</div>
 
+<!-- CUSTOM BUILD -->
+<div class="project-panel" id="project-custom">
+<div class="section-label"><span>REQUEST / CUSTOM DEVELOPMENT</span><span>BUILD SOMETHING NEW</span></div>
+<div class="request-layout">
 
-  <!-- MUSIC -->
-  <section class="page" id="music">
+<div class="request-intro">
+<p class="eyebrow">YOUR IDEA STARTS HERE_</p>
+<h2>LET'S BUILD<br><span>SOMETHING.</span></h2>
+<p>Tell us what you want to create. It can be a personal AI bot, a Discord system, a website, a Minecraft client or something completely different.</p>
+<div class="request-info">
+<div><span>01</span> Describe your idea.</div>
+<div><span>02</span> Choose a project category.</div>
+<div><span>03</span> Save your request.</div>
+</div>
+<p class="request-note">Requests in this version are saved on this device only.</p>
+</div>
 
-    <div class="page-heading">
-      <p class="eyebrow">02 / AUDIO DIVISION</p>
-      <h1>THE<br>SOUND<span class="outline-text">SPACE.</span></h1>
-      <p>Music for the moments that matter.</p>
-    </div>
+<form class="request-form" id="requestForm">
+<div class="form-heading"><span>NEW PROJECT REQUEST</span><span>FORM / 001</span></div>
 
-    <div class="music-banner">
-      <div class="music-artwork">
-        <div class="artwork-lines"></div>
-        <div class="artwork-p">P</div>
-        <span>PREDITOR AUDIO / 001</span>
-      </div>
+<label for="requestName">YOUR NAME / ALIAS</label>
+<input id="requestName" name="requestName" type="text" maxlength="45" placeholder="What should we call you?" required>
 
-      <div class="music-banner-copy">
-        <p class="eyebrow">PERSONAL PLAYLIST</p>
-        <h2>ENTER THE<br>FREQUENCY.</h2>
-        <p>A collection of sounds. One personal atmosphere.</p>
-        <span class="spotify-status"><i></i> SPOTIFY CONNECTED PLAYER</span>
-      </div>
-    </div>
+<label for="projectType">PROJECT CATEGORY</label>
+<select id="projectType" name="projectType" required>
+<option value="">Select a category</option>
+<option>Personal AI Bot</option>
+<option>Discord Bot</option>
+<option>Website / Web App</option>
+<option>Minecraft Client</option>
+<option>Roblox Tool</option>
+<option>Cybersecurity / OSINT Tool</option>
+<option>Automation Tool</option>
+<option>Other / My Own Idea</option>
+</select>
 
-    <div class="section-label">
-      <span>PLAYLIST / 001</span>
-      <span>LISTEN NOW</span>
-    </div>
+<label for="projectDescription">DESCRIBE YOUR IDEA</label>
+<textarea id="projectDescription" name="projectDescription" rows="5" maxlength="1500" placeholder="Explain what you want, how it should work and what features you need..." required></textarea>
 
-    <div class="player-panel">
-      <div class="player-heading">
-        <div>
-          <p class="eyebrow">PREDITOR COLLECTION</p>
-          <h2>My playlist<span class="outline-text">.</span></h2>
-        </div>
-        <span class="player-index">AUDIO 001</span>
-      </div>
+<div class="form-row">
+<div class="form-field">
+<label for="projectBudget">BUDGET</label>
+<select id="projectBudget" name="projectBudget">
+<option value="Let's discuss">Let's discuss</option>
+<option value="Under ₹1,000">Under ₹1,000</option>
+<option value="₹1,000 – ₹5,000">₹1,000 – ₹5,000</option>
+<option value="₹5,000+">₹5,000+</option>
+</select>
+</div>
+<div class="form-field">
+<label for="projectTimeline">TIMELINE</label>
+<select id="projectTimeline" name="projectTimeline">
+<option value="Flexible">Flexible</option>
+<option value="As soon as possible">ASAP</option>
+<option value="Within a week">Within a week</option>
+<option value="Within a month">Within a month</option>
+</select>
+</div>
+</div>
 
-      <iframe
-        class="spotify-player"
-        src="https://open.spotify.com/embed/playlist/4gZlJKfLSPCDIxbEzpjfBT?utm_source=generator&theme=0"
-        title="PREDITOR Spotify playlist"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy">
-      </iframe>
+<button class="submit-request" type="submit">SAVE PROJECT REQUEST <span>↗</span></button>
+<p class="form-disclaimer">Saving creates a local request record. It does not send a message to PREDITOR or guarantee project acceptance.</p>
+</form>
+</div>
+</div>
 
-      <a class="external-link" href="https://open.spotify.com/playlist/4gZlJKfLSPCDIxbEzpjfBT" target="_blank" rel="noopener">
-        OPEN IN SPOTIFY ↗
-      </a>
-    </div>
+<!-- MY REQUESTS -->
+<div class="project-panel" id="project-requests">
+<div class="section-label"><span>PERSONAL REQUEST TRACKER</span><span>LOCAL STORAGE</span></div>
+<div class="requests-header">
+<div>
+<p class="eyebrow">YOUR WORKSPACE_</p>
+<h2>MY REQUESTS<span class="outline-text">.</span></h2>
+<p>Requests saved from this browser on this device.</p>
+</div>
+<div class="request-total"><strong id="totalRequests">0</strong><span>SAVED</span></div>
+</div>
+<div class="request-list" id="requestList" aria-live="polite">
+<div class="empty-requests">
+<div class="empty-symbol">＋</div>
+<h3>NOTHING HERE YET.</h3>
+<p>Your project requests will appear here after you submit one.</p>
+<button class="primary-button" data-project-destination="custom">CREATE YOUR FIRST REQUEST <span>↗</span></button>
+</div>
+</div>
+<div class="request-storage-note"><span>ⓘ</span>Your requests are stored in this browser's local storage. Clearing browser data or switching devices may remove or hide them. Statuses are not updated by an administrator in this offline version.</div>
+</div>
+</section>
 
-  </section>
+<!-- JOURNAL -->
+<section class="page" id="journal">
+<header class="page-heading">
+<p class="eyebrow">04 / THOUGHTS & LOGS</p>
+<h1>THE JOURNAL<span class="outline-text">.</span></h1>
+<p>Notes from the process of creating and experimenting.</p>
+</header>
+<article class="journal-card">
+<div class="journal-top"><span>ENTRY / 001</span><span>THE BUILDING MINDSET</span></div>
+<div class="journal-number">01</div>
+<p class="eyebrow">A NOTE TO SELF</p>
+<h2>MAKE IT<br>REAL.</h2>
+<p class="journal-copy">Every project begins as an idea. The difference comes from building, testing, learning and improving. The goal is not perfection on day one. The goal is to keep creating something better than yesterday.</p>
+<div class="journal-bottom"><span>PREDITOR / JOURNAL</span><span>CONTINUE BUILDING ↗</span></div>
+</article>
+</section>
 
+<!-- PROFILE -->
+<section class="page" id="about">
+<header class="page-heading">
+<p class="eyebrow">05 / THE CREATOR</p>
+<h1>BEHIND THE P<span class="outline-text">.</span></h1>
+<p>The person behind the system.</p>
+</header>
+<div class="profile-card">
+<div class="profile-monogram"><span>P</span></div>
+<div class="profile-info">
+<p class="eyebrow">CREATOR / DEVELOPER</p>
+<h2>BUILDING THE<br>UNBUILT.</h2>
+<p>PREDITOR is a personal creative system focused on digital development, useful tools, automation, design and experimentation. Always learning. Always building.</p>
+<div class="profile-tags">
+<span>DEVELOPMENT</span><span>DESIGN</span><span>AUTOMATION</span><span>TECHNOLOGY</span>
+</div>
+</div>
+</div>
+<div class="section-label"><span>CONTACT / 001</span><span>DISCORD</span></div>
+<div class="discord-card">
+<div class="discord-left">
+<div class="discord-logo">
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+<path d="M19.7 5.3a18.3 18.3 0 0 0-4.5-1.4l-.6 1.2a16.8 16.8 0 0 0-5.2 0l-.6-1.2a18.3 18.3 0 0 0-4.5 1.4C1.5 9.5.7 13.6 1.1 17.6a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.8 11.8 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a11.8 11.8 0 0 1-1.9.9l1.2 2a18.5 18.5 0 0 0 5.5-2.8c.5-4.6-.8-8.7-3.2-12.3ZM8.6 14.9c-1.1 0-2-.9-2-2.1s.9-2.1 2-2.1 2 .9 2 2.1-.9 2.1-2 2.1Zm6.8 0c-1.1 0-2-.9-2-2.1s.9-2.1 2-2.1 2 .9 2 2.1-.9 2.1-2 2.1Z"/>
+</svg>
+</div>
+<div class="discord-details">
+<p class="eyebrow">CONNECT / DISCORD</p>
+<h2>madarauchiha19077</h2>
+<span><i></i> AVAILABLE ON DISCORD</span>
+</div>
+</div>
+<button class="copy-button" id="copyDiscord">COPY USERNAME <span>↗</span></button>
+</div>
+<div class="profile-end"><span>BUILT WITH CURIOSITY.</span><span>PREDITOR / P</span></div>
+</section>
 
-  <!-- PROJECTS -->
-  <section class="page" id="projects">
-
-    <div class="page-heading">
-      <p class="eyebrow">03 / CREATIVE DIVISION</p>
-      <h1>SELECTED<br><span class="outline-text">WORKS.</span></h1>
-      <p>Ideas transformed into digital experiences.</p>
-    </div>
-
-    <div class="project-grid">
-
-      <article class="project-card">
-        <div class="project-top"><span>PROJECT 001</span><span>01 / 03</span></div>
-        <div class="project-visual"><span class="project-p">P</span></div>
-        <p class="eyebrow">WEB / DIGITAL IDENTITY</p>
-        <h2>PREDITOR</h2>
-        <p>A personal digital universe and portfolio experience.</p>
-        <div class="project-footer"><span>ACTIVE</span><span>↗</span></div>
-      </article>
-
-      <article class="project-card">
-        <div class="project-top"><span>PROJECT 002</span><span>02 / 03</span></div>
-        <div class="project-visual visual-two"><span class="visual-symbol">◈</span></div>
-        <p class="eyebrow">DESIGN / EXPERIMENTAL</p>
-        <h2>VISUAL STUDIO</h2>
-        <p>Experiments with identity, graphics and digital design.</p>
-        <div class="project-footer"><span>IN DEVELOPMENT</span><span>↗</span></div>
-      </article>
-
-      <article class="project-card">
-        <div class="project-top"><span>PROJECT 003</span><span>03 / 03</span></div>
-        <div class="project-visual visual-three"><span class="visual-symbol">✳</span></div>
-        <p class="eyebrow">FUTURE / CONCEPT</p>
-        <h2>NEXT PROJECT</h2>
-        <p>The next idea is always waiting to be built.</p>
-        <div class="project-footer"><span>COMING SOON</span><span>↗</span></div>
-      </article>
-
-    </div>
-
-  </section>
-
-
-  <!-- JOURNAL -->
-  <section class="page" id="journal">
-
-    <div class="page-heading">
-      <p class="eyebrow">04 / PERSONAL ARCHIVE</p>
-      <h1>THE<br><span class="outline-text">JOURNAL.</span></h1>
-      <p>Thoughts, progress and everything in between.</p>
-    </div>
-
-    <article class="journal-card">
-      <div class="journal-top">
-        <span>ENTRY / 001</span>
-        <span>DECEMBER 2026</span>
-      </div>
-      <div class="journal-number">01</div>
-      <p class="eyebrow">THE BEGINNING</p>
-      <h2>EVERYTHING<br>STARTS WITH<br><span class="outline-text">AN IDEA.</span></h2>
-      <p class="journal-copy">
-        PREDITOR is a work in progress. A place to experiment,
-        learn, build and turn imagination into something real.
-        This is only the beginning.
-      </p>
-      <div class="journal-bottom">
-        <span>PERSONAL LOG</span>
-        <span>PREDITOR / ARCHIVE</span>
-      </div>
-    </article>
-
-  </section>
-
-
-  <!-- PROFILE -->
-  <section class="page" id="about">
-
-    <div class="page-heading">
-      <p class="eyebrow">05 / THE CREATOR</p>
-      <h1>THE<br><span class="outline-text">IDENTITY.</span></h1>
-      <p>Behind the PREDITOR system.</p>
-    </div>
-
-    <div class="profile-card">
-      <div class="profile-monogram">P<span>.</span></div>
-      <div class="profile-info">
-        <p class="eyebrow">CREATOR / PREDITOR</p>
-        <h2>THE MIND<br>BEHIND THE SYSTEM.</h2>
-        <p>
-          Exploring technology, design, gaming and digital
-          experiences. Always learning. Always building.
-        </p>
-        <div class="profile-tags">
-          <span>CREATIVITY</span>
-          <span>TECHNOLOGY</span>
-          <span>DESIGN</span>
-          <span>GAMING</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="section-label">
-      <span>CONNECT / 001</span>
-      <span>EXTERNAL IDENTITY</span>
-    </div>
-
-    <div class="discord-card">
-
-      <div class="discord-left">
-        <div class="discord-logo">
-          <svg viewBox="0 0 127.14 96.36" xmlns="http://www.w3.org/2000/svg" aria-label="Discord">
-            <path fill="currentColor" d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.08 0A72.37 72.37 0 0 0 45.67 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.7 56.6.54 80.21a105.73 105.73 0 0 0 32.1 16.15 77.7 77.7 0 0 0 6.88-11.13 68.42 68.42 0 0 1-10.83-5.16c.91-.66 1.8-1.34 2.66-2.02a75.9 75.9 0 0 0 65.48 0c.87.73 1.76 1.41 2.66 2.02a68.68 68.68 0 0 1-10.85 5.17 77 77 0 0 0 6.88 11.12 105.25 105.25 0 0 0 32.11-16.14c2.63-27.38-4.5-51.11-18.93-72.15ZM42.45 65.69c-6.25 0-11.38-5.72-11.38-12.74s5.02-12.74 11.38-12.74 11.49 5.72 11.38 12.74c.01 7.02-5.02 12.74-11.38 12.74Zm42.24 0c-6.25 0-11.38-5.72-11.38-12.74s5.02-12.74 11.38-12.74 11.49 5.72 11.38 12.74c0 7.02-5.02 12.74-11.38 12.74Z"/>
-          </svg>
-        </div>
-
-        <div class="discord-details">
-          <p class="eyebrow">DISCORD / USERNAME</p>
-          <h2>madarauchiha19077</h2>
-          <span><i></i> AVAILABLE TO CONNECT</span>
-        </div>
-      </div>
-
-      <button class="copy-button" id="copyDiscord">
-        COPY USERNAME <span>↗</span>
-      </button>
-
-    </div>
-
-    <div class="profile-end">
-      <span>END OF PROFILE</span>
-      <span>THANK YOU FOR VISITING.</span>
-    </div>
-
-  </section>
-
-  <footer class="site-footer">
-    <span class="footer-brand">PREDITOR<span>.</span></span>
-    <span>INDEPENDENT DIGITAL UNIVERSE</span>
-    <span>© <span class="year"></span></span>
-  </footer>
+<footer class="site-footer">
+<span class="footer-brand">PREDITOR<span>.</span></span>
+<span>INDEPENDENT DIGITAL CREATION</span>
+<span>© <span class="year"></span> / ALL SYSTEMS ACTIVE</span>
+</footer>
 
 </main>
 
-<div class="toast" id="toast">USERNAME COPIED</div>
+<div class="toast" id="toast" role="status" aria-live="polite">SYSTEM MESSAGE</div>
 
-<script src="script.js"></script>
 </body>
 </html>
