@@ -1038,3 +1038,226 @@ footer {
     transition-duration:.01ms!important;
   }
 }
+
+/* =====================================
+   PREDITOR AI — FUTURISTIC INTERFACE
+===================================== */
+
+.preditor-ai {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 9999;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.ai-launcher {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 18px;
+  border: 1px solid #555;
+  border-radius: 40px;
+  background: #080808;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  box-shadow: 0 8px 35px #000;
+}
+
+.ai-launcher:hover {
+  border-color: #fff;
+  transform: translateY(-3px);
+}
+
+.ai-orb {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.ai-online {
+  width: 7px;
+  height: 7px;
+  background: #75e6a1;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #75e6a1;
+}
+
+.ai-window {
+  position: absolute;
+  right: 0;
+  bottom: 65px;
+  width: min(370px, calc(100vw - 30px));
+  height: min(530px, calc(100dvh - 110px));
+  background: #080808;
+  border: 1px solid #383838;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 20px 80px #000;
+  display: flex;
+  flex-direction: column;
+  animation: aiAppear .25s ease;
+}
+
+.ai-window[hidden] {
+  display: none;
+}
+
+.ai-header {
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #292929;
+  background: #101010;
+}
+
+.ai-header strong {
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.ai-header p {
+  margin: 5px 0 0;
+  color: #858585;
+  font-size: 11px;
+}
+
+.ai-header button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #444;
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.ai-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ai-message {
+  max-width: 90%;
+  padding: 12px;
+  border: 1px solid #292929;
+  border-radius: 10px;
+  color: #ddd;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.ai-message strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.ai-message p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.ai-bot {
+  align-self: flex-start;
+  background: #111;
+}
+
+.ai-user {
+  align-self: flex-end;
+  background: #202020;
+  border-color: #555;
+}
+
+.ai-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #292929;
+}
+
+.ai-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  outline: none;
+  background: #111;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+}
+
+.ai-form input:focus {
+  border-color: #aaa;
+}
+
+.ai-form button {
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #000;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ai-form button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.ai-footer {
+  padding: 9px;
+  text-align: center;
+  color: #666;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  border-top: 1px solid #222;
+}
+
+@keyframes aiAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .preditor-ai {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .ai-window {
+    position: fixed;
+    right: 10px;
+    bottom: 75px;
+    width: calc(100vw - 20px);
+    height: min(530px, calc(100dvh - 100px));
+  }
+}
