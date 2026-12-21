@@ -1,35 +1,29 @@
-/* ===================================
-   PREDITOR — MAIN JAVASCRIPT
-=================================== */
+/* =====================================
+   PREDITOR — MAIN SCRIPT
+===================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // ELEMENTS
-  const navigation = document.getElementById("navigation");
-  const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.querySelectorAll(".nav-link");
   const pages = document.querySelectorAll(".page");
   const toast = document.getElementById("toast");
 
-  // CONFIGURATION
   const discordUsername = "madarauchiha19077";
 
-  // PAGE NAVIGATION
+  /* PAGE NAVIGATION */
+
   function openPage(pageName, updateHistory = true) {
 
-    const targetPage = document.getElementById(pageName);
+    const target = document.getElementById(pageName);
 
-    if (!targetPage) return;
+    if (!target) return;
 
-    // Hide all pages
     pages.forEach(page => {
       page.classList.remove("active");
     });
 
-    // Show selected page
-    targetPage.classList.add("active");
+    target.classList.add("active");
 
-    // Update navigation buttons
     navLinks.forEach(link => {
       link.classList.toggle(
         "active",
@@ -37,10 +31,6 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     });
 
-    // Close mobile navigation
-    navigation?.classList.remove("open");
-
-    // Update URL
     if (updateHistory) {
       history.pushState(
         { page: pageName },
@@ -49,47 +39,46 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     }
 
-    // Start at top of page
     window.scrollTo({
       top: 0,
       behavior: "smooth"
     });
+
   }
 
-  // NAVIGATION BUTTONS
+  /* NAVIGATION BUTTONS */
+
   navLinks.forEach(link => {
+
     link.addEventListener("click", () => {
       openPage(link.dataset.page);
     });
+
   });
 
-  // INTERNAL PAGE BUTTONS
+  /* HOME PAGE LOGO */
+
+  document.querySelectorAll("[data-home]").forEach(link => {
+
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      openPage("home");
+    });
+
+  });
+
+  /* INTERNAL PAGE BUTTONS */
+
   document.querySelectorAll("[data-open]").forEach(button => {
+
     button.addEventListener("click", () => {
       openPage(button.dataset.open);
     });
-  });
-
-  // MOBILE MENU
-  menuToggle?.addEventListener("click", () => {
-    navigation?.classList.toggle("open");
-  });
-
-  // CLOSE MENU WHEN CLICKING OUTSIDE
-  document.addEventListener("click", event => {
-
-    if (
-      navigation &&
-      menuToggle &&
-      !navigation.contains(event.target) &&
-      !menuToggle.contains(event.target)
-    ) {
-      navigation.classList.remove("open");
-    }
 
   });
 
-  // LIVE CLOCK
+  /* LIVE CLOCK AND DATE */
+
   function updateClock() {
 
     const now = new Date();
@@ -124,12 +113,14 @@ document.addEventListener("DOMContentLoaded", () => {
   updateClock();
   setInterval(updateClock, 1000);
 
-  // COPYRIGHT YEAR
-  document.querySelectorAll("#year").forEach(element => {
+  /* COPYRIGHT YEAR */
+
+  document.querySelectorAll(".year").forEach(element => {
     element.textContent = new Date().getFullYear();
   });
 
-  // TOAST NOTIFICATION
+  /* TOAST */
+
   let toastTimeout;
 
   function showToast(message) {
@@ -147,7 +138,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }
 
-  // COPY TO CLIPBOARD
+  /* DISCORD COPY */
+
   async function copyDiscord() {
 
     try {
@@ -158,7 +150,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     } catch (error) {
 
-      // Fallback for browsers without clipboard support
       const textArea = document.createElement("textarea");
 
       textArea.value = discordUsername;
@@ -166,7 +157,6 @@ document.addEventListener("DOMContentLoaded", () => {
       textArea.style.opacity = "0";
 
       document.body.appendChild(textArea);
-
       textArea.select();
 
       try {
@@ -182,24 +172,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }
 
-  // DISCORD BUTTONS
   document.getElementById("copyDiscord")
     ?.addEventListener("click", copyDiscord);
 
-  document.getElementById("copyDiscord2")
-    ?.addEventListener("click", copyDiscord);
+  /* BROWSER BACK AND FORWARD */
 
-  // BROWSER BACK / FORWARD
   window.addEventListener("popstate", () => {
 
-    const pageName = window.location.hash.replace("#", "") || "home";
+    const pageName = location.hash.slice(1) || "home";
 
     openPage(pageName, false);
 
   });
 
-  // LOAD PAGE FROM URL HASH
-  const initialPage = window.location.hash.replace("#", "");
+  /* OPEN PAGE FROM URL */
+
+  const initialPage = location.hash.slice(1);
 
   if (initialPage && document.getElementById(initialPage)) {
     openPage(initialPage, false);
