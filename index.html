@@ -90,34 +90,116 @@
       </div>
     </div>
 
-    <div class="music-bottom">
-      <span>INDEPENDENT SOUND EXPERIENCE</span>
-      <span>EST. 2026</span>
+
+
+<section class="page" id="music">
+  <header class="page-heading">
+    <h2>audio<span style="color:#168bff">.</span></h2>
+    <p>your personal sound space</p>
+  </header>
+
+  <div class="audio-player">
+
+    <div class="audio-top">
+      <span>PREDITOR / AUDIO SYSTEM</span>
+      <span class="audio-live">● LIVE SESSION</span>
     </div>
-  </div>
 
-  <div class="music-playlist-heading">
-    <div>
-      <span>01 / COLLECTION</span>
-      <h3>On repeat<span style="color:#168bff">.</span></h3>
+    <div class="audio-art">
+      <div class="audio-art-inner">
+        <span>P.</span>
+        <small>PREDITOR ORIGINAL AUDIO</small>
+      </div>
     </div>
-    <span class="music-status">SPOTIFY PLAYLIST</span>
+
+    <div class="audio-track-info">
+      <div>
+        <h3 id="audioTitle">Track 01</h3>
+        <p id="audioArtist">PREDITOR COLLECTION</p>
+      </div>
+      <span class="audio-quality">YOUTUBE</span>
+    </div>
+
+    <div class="audio-visualizer" id="audioVisualizer">
+      <i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    <div class="audio-controls">
+      <button type="button" id="audioPrev">|◀</button>
+      <button type="button" id="audioPlay">▶</button>
+      <button type="button" id="audioNext">▶|</button>
+    </div>
+
+    <div class="audio-youtube">
+      <iframe
+        id="youtubePlayer"
+        src="https://www.youtube.com/embed/t2ZpWpcr5eE?enablejsapi=1"
+        title="PREDITOR Audio"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="audio-bottom">
+      <span id="audioCount">01 / 05 TRACKS</span>
+      <span>PREDITOR © 2026</span>
+    </div>
+
   </div>
 
-  <div class="music-embed">
-    <iframe
-      src="https://open.spotify.com/embed/playlist/4gZlJKfLSPCDIxbEzpjfBT?theme=0"
-      width="100%"
-      height="352"
-      frameborder="0"
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-      loading="lazy">
-    </iframe>
-  </div>
+  <script>
+  (() => {
+    const tracks = [
+      {id:"t2ZpWpcr5eE", title:"Track 01"},
+      {id:"P0HeG_jsOAw", title:"Track 02"},
+      {id:"iJI419sBieY", title:"Track 03"},
+      {id:"VykhQ76LIJQ", title:"Track 04"},
+      {id:"X5QfRE-Y74c", title:"Track 05"}
+    ];
 
-  <p class="music-footer">
-    <span>◉</span> MUSIC IS PART OF THE EXPERIENCE.
-  </p>
+    let current = 0;
+    const player = document.getElementById("youtubePlayer");
+    const play = document.getElementById("audioPlay");
+
+    function loadTrack() {
+      const track = tracks[current];
+      player.src =
+        "https://www.youtube.com/embed/" + track.id +
+        "?enablejsapi=1&autoplay=1";
+      document.getElementById("audioTitle").textContent = track.title;
+      document.getElementById("audioCount").textContent =
+        String(current + 1).padStart(2,"0") + " / 05 TRACKS";
+      play.textContent = "Ⅱ";
+    }
+
+    document.getElementById("audioNext").addEventListener("click", () => {
+      current = (current + 1) % tracks.length;
+      loadTrack();
+    });
+
+    document.getElementById("audioPrev").addEventListener("click", () => {
+      current = (current - 1 + tracks.length) % tracks.length;
+      loadTrack();
+    });
+
+    play.addEventListener("click", () => {
+      const isPlaying = play.textContent === "Ⅱ";
+      player.contentWindow.postMessage(
+        JSON.stringify({
+          event:"command",
+          func:isPlaying ? "pauseVideo" : "playVideo",
+          args:[]
+        }), "*"
+      );
+      play.textContent = isPlaying ? "▶" : "Ⅱ";
+    });
+  })();
+  </script>
 </section>
 
   <section class="page" id="more">
