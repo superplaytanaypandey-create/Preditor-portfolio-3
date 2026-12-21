@@ -48,27 +48,16 @@
     <div class="tags" id="projectTags"><span>portfolio</span><span>web</span><span>design</span></div>
   </section>
 
-
-  <section class="page" id="journal">
-    <header class="page-heading"><h2>journal</h2><p>things i've made, tried and explored</p></header>
-    <div class="journal-list" id="journalList">
-      <article><small>dec 2026　·　project</small><h3>Personal Portfolio</h3><p>A minimal personal website with a dark interface, smooth navigation and a little blue glow.</p></article>
-      <article><small>nov 2026　·　gaming</small><h3>Gaming Setup & Experiments</h3><p>Testing games, settings and tools; collecting ideas for future builds.</p></article>
-      <article><small>oct 2026　·　learning</small><h3>Learning & Building</h3><p>Exploring web development and experimenting with small digital projects.</p></article>
-    </div>
-  </section>
-
-
 <section class="page" id="music">
   <header class="page-heading">
-    <h2>audio<span style="color:#168bff">.</span></h2>
-    <p>your personal sound space</p>
+    <h2>music.</h2>
+    <p>your sound. your atmosphere.</p>
   </header>
 
   <div class="audio-player">
 
     <div class="audio-top">
-      <span>PREDITOR / AUDIO SYSTEM</span>
+      <span>PREDITOR / AUDIO</span>
       <span class="audio-live">● LIVE SESSION</span>
     </div>
 
@@ -105,7 +94,7 @@
     <div class="audio-youtube">
       <iframe
         id="youtubePlayer"
-        src="https://www.youtube.com/embed/t2ZpWpcr5eE?enablejsapi=1"
+        src="https://www.youtube-nocookie.com/embed/t2ZpWpcr5eE?enablejsapi=1"
         title="PREDITOR Audio"
         allow="autoplay; encrypted-media; picture-in-picture"
         allowfullscreen>
@@ -118,57 +107,71 @@
     </div>
 
   </div>
-
-  <script>
-  (() => {
-    const tracks = [
-      {id:"t2ZpWpcr5eE", title:"Track 01"},
-      {id:"P0HeG_jsOAw", title:"Track 02"},
-      {id:"iJI419sBieY", title:"Track 03"},
-      {id:"VykhQ76LIJQ", title:"Track 04"},
-      {id:"X5QfRE-Y74c", title:"Track 05"}
-    ];
-
-    let current = 0;
-    const player = document.getElementById("youtubePlayer");
-    const play = document.getElementById("audioPlay");
-
-    function loadTrack() {
-      const track = tracks[current];
-      player.src =
-        "https://www.youtube.com/embed/" + track.id +
-        "?enablejsapi=1&autoplay=1";
-      document.getElementById("audioTitle").textContent = track.title;
-      document.getElementById("audioCount").textContent =
-        String(current + 1).padStart(2,"0") + " / 05 TRACKS";
-      play.textContent = "Ⅱ";
-    }
-
-    document.getElementById("audioNext").addEventListener("click", () => {
-      current = (current + 1) % tracks.length;
-      loadTrack();
-    });
-
-    document.getElementById("audioPrev").addEventListener("click", () => {
-      current = (current - 1 + tracks.length) % tracks.length;
-      loadTrack();
-    });
-
-    play.addEventListener("click", () => {
-      const isPlaying = play.textContent === "Ⅱ";
-      player.contentWindow.postMessage(
-        JSON.stringify({
-          event:"command",
-          func:isPlaying ? "pauseVideo" : "playVideo",
-          args:[]
-        }), "*"
-      );
-      play.textContent = isPlaying ? "▶" : "Ⅱ";
-    });
-  })();
-  </script>
 </section>
 
+<script>
+(() => {
+  const tracks = [
+    {id:"t2ZpWpcr5eE", title:"Track 01"},
+    {id:"P0HeG_jsOAw", title:"Track 02"},
+    {id:"iJI419sBieY", title:"Track 03"},
+    {id:"VykhQ76LIJQ", title:"Track 04"},
+    {id:"X5QfRE-Y74c", title:"Track 05"}
+  ];
+
+  let current = 0;
+  let playing = false;
+
+  const player = document.getElementById("youtubePlayer");
+  const play = document.getElementById("audioPlay");
+
+  function loadTrack(autoPlay = true) {
+    const track = tracks[current];
+
+    player.src =
+      "https://www.youtube-nocookie.com/embed/" +
+      track.id +
+      "?enablejsapi=1&autoplay=" +
+      (autoPlay ? "1" : "0");
+
+    document.getElementById("audioTitle").textContent = track.title;
+    document.getElementById("audioCount").textContent =
+      String(current + 1).padStart(2,"0") + " / 05 TRACKS";
+
+    playing = autoPlay;
+    play.textContent = playing ? "Ⅱ" : "▶";
+  }
+
+  document.getElementById("audioNext").addEventListener("click", () => {
+    current = (current + 1) % tracks.length;
+    loadTrack(true);
+  });
+
+  document.getElementById("audioPrev").addEventListener("click", () => {
+    current = (current - 1 + tracks.length) % tracks.length;
+    loadTrack(true);
+  });
+
+  play.addEventListener("click", () => {
+    const command = playing ? "pauseVideo" : "playVideo";
+
+    player.contentWindow.postMessage(
+      JSON.stringify({
+        event: "command",
+        func: command,
+        args: []
+      }),
+      "*"
+    );
+
+    playing = !playing;
+    play.textContent = playing ? "Ⅱ" : "▶";
+  });
+})();
+</script>
+
+
+  
   <section class="page" id="more">
     <header class="page-heading"><h2>more</h2><p>everything else that didn't fit anywhere</p></header>
     <div class="more-grid">
