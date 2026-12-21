@@ -1,21 +1,20 @@
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
 
-  /* =====================================
-     PREDITOR / SYSTEM CONFIG
-  ===================================== */
+  const DISCORD = "madarauchiha19077";
+  const STORAGE_KEY = "preditor_project_requests_v2";
 
-  const DISCORD_USERNAME = "madarauchiha19077";
-  const STORAGE_KEY = "preditor_project_requests_v1";
+  const $ = (selector, parent = document) =>
+    parent.querySelector(selector);
 
-  const navLinks = document.querySelectorAll(".nav-link");
-  const pages = document.querySelectorAll(".page");
-  const toast = document.getElementById("toast");
+  const $$ = (selector, parent = document) =>
+    [...parent.querySelectorAll(selector)];
 
+  const toast = $("#toast");
   let toastTimer;
 
   /* =====================================
-     TOAST NOTIFICATIONS
+     NOTIFICATIONS
   ===================================== */
 
   function showToast(message) {
@@ -32,22 +31,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =====================================
-     PAGE NAVIGATION
+     NAVIGATION
   ===================================== */
 
-  function openPage(pageName, updateHistory = true) {
-    const target = document.getElementById(pageName);
+  function openPage(name, updateHistory = true) {
+    const target = document.getElementById(name);
+    if (!target || !target.classList.contains("page")) return;
 
-    if (!target) return;
+    $$(".page").forEach(page =>
+      page.classList.toggle("active", page === target)
+    );
 
-    pages.forEach(page => {
-      page.classList.remove("active");
-    });
-
-    target.classList.add("active");
-
-    navLinks.forEach(link => {
-      const active = link.dataset.page === pageName;
+    $$(".nav-link").forEach(link => {
+      const active = link.dataset.page === name;
 
       link.classList.toggle("active", active);
 
@@ -58,102 +54,67 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    if (updateHistory) {
-      history.pushState(
-        { page: pageName },
-        "",
-        "#" + pageName
-      );
+    if (updateHistory && location.hash !== "#" + name) {
+      history.pushState({ page: name }, "", "#" + name);
     }
 
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchProjectTab(name) {
+    const panel = document.getElementById("project-" + name);
+    if (!panel) return;
+
+    $$(".project-panel").forEach(item =>
+      item.classList.toggle("active", item === panel)
+    );
+
+    $$("[data-project-tab]").forEach(tab => {
+      const active = tab.dataset.projectTab === name;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
     });
   }
 
-  navLinks.forEach(link => {
+  $$(".nav-link").forEach(link => {
     link.addEventListener("click", () => {
       openPage(link.dataset.page);
     });
   });
 
-  document.querySelectorAll("[data-home]").forEach(link => {
+  $$("[data-home]").forEach(link => {
     link.addEventListener("click", event => {
       event.preventDefault();
       openPage("home");
     });
   });
 
-  document.querySelectorAll("[data-open]").forEach(button => {
+  $$("[data-open]").forEach(button => {
     button.addEventListener("click", () => {
-      const destination = button.dataset.open;
+      openPage(button.dataset.open);
 
-      openPage(destination);
-
-      if (destination === "projects") {
-        const requestedTab = button.dataset.projectDestination;
-
-        if (requestedTab) {
-          switchProjectTab(requestedTab);
-        }
+      if (button.dataset.projectDestination) {
+        switchProjectTab(button.dataset.projectDestination);
       }
     });
   });
 
-  window.addEventListener("popstate", () => {
-    const pageName = location.hash.slice(1) || "home";
-    openPage(pageName, false);
-  });
-
-  /* =====================================
-     PROJECT TABS
-  ===================================== */
-
-  function switchProjectTab(tabName) {
-    const tabs = document.querySelectorAll("[data-project-tab]");
-    const panels = document.querySelectorAll(".project-panel");
-
-    const targetPanel = document.getElementById(
-      "project-" + tabName
-    );
-
-    if (!targetPanel) return;
-
-    tabs.forEach(tab => {
-      const active = tab.dataset.projectTab === tabName;
-
-      tab.classList.toggle("active", active);
-      tab.setAttribute("aria-selected", String(active));
-    });
-
-    panels.forEach(panel => {
-      panel.classList.toggle(
-        "active",
-        panel.id === "project-" + tabName
-      );
-    });
-  }
-
-  document.querySelectorAll("[data-project-tab]").forEach(tab => {
+  $$("[data-project-tab]").forEach(tab => {
     tab.addEventListener("click", () => {
       switchProjectTab(tab.dataset.projectTab);
     });
   });
 
-  document.querySelectorAll("[data-project-destination]").forEach(button => {
-    button.addEventListener("click", () => {
-      switchProjectTab(button.dataset.projectDestination);
-    });
+  window.addEventListener("popstate", () => {
+    openPage(location.hash.slice(1) || "home", false);
   });
 
   /* =====================================
-     CLOCK AND FOOTER YEAR
+     CLOCK
   ===================================== */
 
   function updateClock() {
-    const clock = document.getElementById("headerTime");
-
+    const clock = $("#headerTime");
     if (!clock) return;
 
     clock.textContent = new Date().toLocaleTimeString("en-IN", {
@@ -166,7 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
   updateClock();
   setInterval(updateClock, 1000);
 
-  document.querySelectorAll(".year").forEach(element => {
+  $$(".year").forEach(element => {
     element.textContent = new Date().getFullYear();
   });
 
@@ -177,147 +138,115 @@ document.addEventListener("DOMContentLoaded", () => {
   async function copyDiscord() {
     try {
       if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(DISCORD_USERNAME);
+        await navigator.clipboard.writeText(DISCORD);
       } else {
         const input = document.createElement("textarea");
-
-        input.value = DISCORD_USERNAME;
+        input.value = DISCORD;
         input.style.position = "fixed";
         input.style.opacity = "0";
 
         document.body.appendChild(input);
         input.select();
 
-        const copied = document.execCommand("copy");
+        const success = document.execCommand("copy");
         input.remove();
 
-        if (!copied) {
-          throw new Error("Copy failed");
-        }
+        if (!success) throw new Error("Copy failed");
       }
 
       showToast("DISCORD USERNAME COPIED");
-    } catch (error) {
+    } catch {
       showToast("COPY FAILED — TRY MANUALLY");
     }
   }
 
-  document.getElementById("copyDiscord")?.addEventListener(
-    "click",
-    copyDiscord
-  );
+  $("#copyDiscord")?.addEventListener("click", copyDiscord);
 
   /* =====================================
-     PROJECT REQUEST STORAGE
+     REQUEST STORAGE
   ===================================== */
 
   function getRequests() {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const data = localStorage.getItem(STORAGE_KEY);
+      if (!data) return [];
 
-      if (!saved) return [];
-
-      const parsed = JSON.parse(saved);
-
-      return Array.isArray(parsed) ? parsed : [];
+      const requests = JSON.parse(data);
+      return Array.isArray(requests) ? requests : [];
     } catch (error) {
-      console.error("Request storage error:", error);
+      console.error("PREDITOR storage error:", error);
       return [];
     }
   }
 
   function saveRequests(requests) {
     try {
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(requests)
-      );
-
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(requests));
       return true;
     } catch (error) {
-      console.error("Unable to save requests:", error);
+      console.error("PREDITOR save error:", error);
       return false;
     }
   }
 
-  function createRequestId() {
-    const date = new Date();
+  function createId() {
+    const now = new Date();
 
-    const datePart = [
-      date.getFullYear(),
-      String(date.getMonth() + 1).padStart(2, "0"),
-      String(date.getDate()).padStart(2, "0")
+    const date = [
+      now.getFullYear(),
+      String(now.getMonth() + 1).padStart(2, "0"),
+      String(now.getDate()).padStart(2, "0")
     ].join("");
 
-    const randomPart = Math.random()
+    const random = Math.random()
       .toString(36)
-      .slice(2, 6)
+      .slice(2, 7)
       .toUpperCase();
 
-    return "PR-" + datePart + "-" + randomPart;
+    return `PR-${date}-${random}`;
   }
 
   /* =====================================
-     SAFE HTML ELEMENT HELPERS
+     SAFE HTML ELEMENTS
   ===================================== */
 
-  function createElement(tag, className, content) {
-    const element = document.createElement(tag);
+  function element(tag, className, value) {
+    const node = document.createElement(tag);
 
-    if (className) {
-      element.className = className;
-    }
+    if (className) node.className = className;
+    if (value !== undefined) node.textContent = value;
 
-    if (content !== undefined) {
-      element.textContent = content;
-    }
-
-    return element;
+    return node;
   }
 
   /* =====================================
-     DISPLAY REQUESTS
+     REQUEST DISPLAY
   ===================================== */
 
   function renderRequests() {
-    const requestList = document.getElementById("requestList");
-    const requestCount = document.getElementById("requestCount");
-    const totalRequests = document.getElementById("totalRequests");
+    const list = $("#requestList");
+    const count = $("#requestCount");
+    const total = $("#totalRequests");
 
-    if (!requestList) return;
+    if (!list) return;
 
     const requests = getRequests();
 
-    if (requestCount) {
-      requestCount.textContent = requests.length;
-    }
+    if (count) count.textContent = requests.length;
+    if (total) total.textContent = requests.length;
 
-    if (totalRequests) {
-      totalRequests.textContent = requests.length;
-    }
+    list.replaceChildren();
 
-    requestList.replaceChildren();
+    if (!requests.length) {
+      const empty = element("div", "empty-requests");
 
-    if (requests.length === 0) {
-      const empty = createElement("div", "empty-requests");
-
-      empty.appendChild(
-        createElement("div", "empty-symbol", "＋")
+      empty.append(
+        element("div", "empty-symbol", "＋"),
+        element("h3", "", "No requests yet"),
+        element("p", "", "Your project requests will appear here.")
       );
 
-      empty.appendChild(
-        createElement("h3", "", "No requests yet")
-      );
-
-      empty.appendChild(
-        createElement(
-          "p",
-          "",
-          "Your project requests will appear here."
-        )
-      );
-
-      const button = createElement(
+      const button = element(
         "button",
         "btn-secondary",
         "CREATE YOUR FIRST REQUEST"
@@ -327,103 +256,109 @@ document.addEventListener("DOMContentLoaded", () => {
 
       button.addEventListener("click", () => {
         switchProjectTab("custom");
-
-        document.getElementById("requestName")?.focus();
+        $("#requestName")?.focus();
       });
 
       empty.appendChild(button);
-      requestList.appendChild(empty);
-
+      list.appendChild(empty);
       return;
     }
 
     [...requests].reverse().forEach(request => {
-      const item = createElement("article", "request-item");
-
-      const top = createElement("div", "request-item-top");
+      const item = element("article", "request-item");
+      const top = element("div", "request-item-top");
 
       top.appendChild(
-        createElement("span", "request-id", request.id)
+        element("span", "request-id", request.id)
       );
 
-      const status = createElement(
-        "span",
-        "request-status " +
-          String(request.status || "Pending").toLowerCase().replace(/\s+/g, "-"),
-        request.status || "Pending"
+      const statusText = request.status || "Pending";
+      const safeStatus = [
+        "pending",
+        "reviewing",
+        "accepted",
+        "in progress",
+        "completed",
+        "declined"
+      ];
+
+      const statusClass = safeStatus.includes(statusText.toLowerCase())
+        ? statusText.toLowerCase().replace(/\s+/g, "-")
+        : "pending";
+
+      top.appendChild(
+        element("span", "request-status " + statusClass, statusText)
       );
 
-      top.appendChild(status);
       item.appendChild(top);
 
       item.appendChild(
-        createElement("h4", "", request.name || "Untitled request")
+        element("h4", "", request.name || "Untitled project")
       );
 
       item.appendChild(
-        createElement(
+        element(
           "p",
           "request-item-description",
           request.description || ""
         )
       );
 
-      const meta = createElement("div", "request-item-meta");
+      const meta = element("div", "request-item-meta");
 
-      [
-        request.type,
-        request.budget,
-        request.timeline
-      ].filter(Boolean).forEach(value => {
-        meta.appendChild(
-          createElement("span", "", value)
-        );
-      });
+      [request.type, request.budget, request.timeline]
+        .filter(Boolean)
+        .forEach(value => {
+          meta.appendChild(element("span", "", value));
+        });
 
       item.appendChild(meta);
 
-      const bottom = createElement("div", "request-item-bottom");
+      const bottom = element("div", "request-item-bottom");
 
-      const created = request.createdAt
-        ? new Date(request.createdAt).toLocaleDateString("en-IN")
-        : "Date unavailable";
+      let date = "Date unavailable";
 
-      bottom.appendChild(
-        createElement("span", "", created)
-      );
+      if (request.createdAt) {
+        const parsed = new Date(request.createdAt);
 
-      bottom.appendChild(
-        createElement("span", "", "PREDITOR / REQUEST")
+        if (!Number.isNaN(parsed.getTime())) {
+          date = parsed.toLocaleDateString("en-IN");
+        }
+      }
+
+      bottom.append(
+        element("span", "", date),
+        element("span", "", "PREDITOR / REQUEST")
       );
 
       item.appendChild(bottom);
-      requestList.appendChild(item);
+      list.appendChild(item);
     });
   }
 
   /* =====================================
-     SUBMIT PROJECT REQUEST
+     REQUEST FORM
   ===================================== */
 
-  const requestForm = document.getElementById("requestForm");
+  const form = $("#requestForm");
 
-  if (requestForm) {
-    requestForm.addEventListener("submit", event => {
+  if (form) {
+    form.addEventListener("submit", event => {
       event.preventDefault();
 
-      const name = document.getElementById("requestName");
-      const type = document.getElementById("projectType");
-      const description = document.getElementById("requestDescription");
-      const budget = document.getElementById("projectBudget");
-      const timeline = document.getElementById("projectTimeline");
+      const name = $("#requestName");
+      const type = $("#projectType");
+      const description = $("#projectDescription");
+      const budget = $("#projectBudget");
+      const timeline = $("#projectTimeline");
 
       if (!name || !type || !description || !budget || !timeline) {
-        showToast("FORM ERROR — CHECK HTML FIELD IDS");
+        showToast("FORM ERROR — CHECK HTML");
         return;
       }
 
       const request = {
-        id: createRequestId(),
+        id: createId(),
         name: name.value.trim(),
         type: type.value,
         description: description.value.trim(),
@@ -436,7 +371,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (
         !request.name ||
         !request.type ||
-        !request.description ||
+        request.description.length < 10 ||
         !request.budget ||
         !request.timeline
       ) {
@@ -445,7 +380,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const requests = getRequests();
-
       requests.push(request);
 
       if (!saveRequests(requests)) {
@@ -453,8 +387,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      requestForm.reset();
-
+      form.reset();
       renderRequests();
       switchProjectTab("requests");
 
@@ -463,24 +396,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =====================================
-     INITIALIZE
+     INITIALIZATION
   ===================================== */
 
   renderRequests();
 
   const initialPage = location.hash.slice(1);
 
-  if (initialPage && document.getElementById(initialPage)) {
+  if (initialPage && document.getElementById(initialPage)?.classList.contains("page")) {
     openPage(initialPage, false);
   } else {
     openPage("home", false);
   }
 
-  console.log(
-    "%c PREDITOR / P ",
-    "background:#fff;color:#000;padding:8px;font-weight:bold;"
-  );
-
-  console.log("FUTURE SYSTEM INITIALIZED.");
-  console.log("PROJECT REQUEST SYSTEM ONLINE.");
+  console.log("%c PREDITOR / P ", "background:#fff;color:#000;padding:8px;font-weight:bold;");
+  console.log("PREDITOR SYSTEM INITIALIZED.");
 });
