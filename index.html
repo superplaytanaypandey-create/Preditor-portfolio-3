@@ -33,20 +33,58 @@
     </div>
   </section>
 
-  <section class="page" id="music">
-    <header class="page-heading"><h2>music</h2><p>what's on repeat right now</p></header>
-    <article class="music-card">
-      <div class="card-top"><strong>My playlist</strong><div class="equalizer"><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="spotify-placeholder">
-        <div class="cover-art"><span>Ｐ</span><small>PREDITOR / RADIO</small></div>
-        <div class="track-meta"><b>Late Night Mix</b><span>personal playlist</span><button id="playPreview" class="play">▶ &nbsp; preview vibe</button></div>
+
+<section class="page" id="music">
+  <header class="page-heading">
+    <h2>music</h2>
+    <p>what's on repeat right now</p>
+  </header>
+
+  <article class="music-card">
+    <div class="card-top">
+      <strong>PREDITOR / RADIO</strong>
+      <div class="equalizer"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="spotify-placeholder">
+      <div class="cover-art"><span>Ｐ</span><small>PREDITOR / RADIO</small></div>
+      <div class="track-meta">
+        <b>My YouTube Mix</b>
+        <span>personal collection</span>
+        <a class="play" href="https://www.youtube.com/watch?v=O1RAUOLTzBc" target="_blank" rel="noreferrer">▶ &nbsp; Open YouTube</a>
       </div>
-      <div class="track"><span class="track-no">01</span><div><b>Night Drive</b><small>Late night energy</small></div><span>03:12</span></div>
-      <div class="track"><span class="track-no">02</span><div><b>After Hours</b><small>Chill / slowed</small></div><span>02:48</span></div>
-      <div class="track"><span class="track-no">03</span><div><b>Neon Skies</b><small>Focus mode</small></div><span>03:35</span></div>
-      <p class="hint">Replace this demo playlist with your Spotify playlist embed when ready.</p>
-    </article>
-  </section>
+    </div>
+
+    <div class="youtube-player" style="width:100%;margin:18px 0;">
+      <iframe
+        id="preditorPlayer"
+        width="100%"
+        style="aspect-ratio:16/9;border:0;border-radius:12px;"
+        src="https://www.youtube-nocookie.com/embed/O1RAUOLTzBc"
+        title="PREDITOR Music Player"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <p class="hint">SELECT A TRACK</p>
+
+    <div class="track" data-video="O1RAUOLTzBc" style="cursor:pointer;">
+      <span class="track-no">01</span>
+      <div><b>YouTube Track 01</b><small>PREDITOR collection</small></div>
+      <span>▶</span>
+    </div>
+
+    <div class="track" data-video="OPQmOutTmyo" style="cursor:pointer;">
+      <span class="track-no">02</span>
+      <div><b>YouTube Track 02</b><small>PREDITOR collection</small></div>
+      <span>▶</span>
+    </div>
+
+    <p class="hint">More music coming soon.</p>
+  </article>
+</section>
+
 
   <section class="page" id="projects">
     <div class="project-feature">
@@ -81,4 +119,21 @@
 </main>
 <div class="toast" id="toast"></div>
 <script src="script.js"></script>
+
+<script>
+document.querySelectorAll('.track[data-video]').forEach(track => {
+  track.addEventListener('click', () => {
+    const video = track.dataset.video;
+
+    document.getElementById('preditorPlayer').src =
+      'https://www.youtube-nocookie.com/embed/' + video;
+
+    document.querySelectorAll('.track[data-video]').forEach(item => {
+      item.style.borderColor = 'transparent';
+    });
+
+    track.style.borderColor = '#168bff';
+  });
+});
+</script>
 </body></html>
