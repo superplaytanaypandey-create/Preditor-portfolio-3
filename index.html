@@ -1,170 +1,324 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050809">
-  <title>PREDITOR — Portfolio</title>
+  <meta name="theme-color" content="#050609">
+  <meta name="description" content="PREDITOR — Personal Digital Universe">
+  <title>PREDITOR | Digital Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <nav class="navbar">
-    <a href="#" class="logo" data-goto="home">P.</a>
-    <div class="nav-links">
-      <button class="nav-btn active" data-goto="home">Home</button>
-      <button class="nav-btn" data-goto="music">Music</button>
-      <button class="nav-btn" data-goto="projects">Projects</button>
-      <button class="nav-btn" data-goto="journal">Journal</button>
-      <button class="nav-btn" data-goto="more">More</button>
+  <div class="ambient-glow"></div>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <a href="#home" class="brand" data-page="home">
+      <span class="brand-icon">P</span>
+      <span>PREDITOR<span class="blue">.</span></span>
+    </a>
+
+    <div class="system-status">
+      <span class="status-dot"></span>
+      SYSTEM ONLINE
+    </div>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav class="navigation" id="navigation">
+    <div class="nav-label">MAIN MENU</div>
+
+    <button class="nav-link active" data-page="home">
+      <span class="nav-icon">⌂</span> Dashboard
+    </button>
+
+    <button class="nav-link" data-page="music">
+      <span class="nav-icon">♫</span> Music
+    </button>
+
+    <button class="nav-link" data-page="projects">
+      <span class="nav-icon">⌘</span> Projects
+    </button>
+
+    <button class="nav-link" data-page="journal">
+      <span class="nav-icon">▤</span> Journal
+    </button>
+
+    <button class="nav-link" data-page="about">
+      <span class="nav-icon">◉</span> Profile
+    </button>
+
+    <div class="nav-bottom">
+      <div class="profile-mini">
+        <div class="profile-avatar">P</div>
+        <div>
+          <strong>PREDITOR</strong>
+          <small>PERSONAL SPACE</small>
+        </div>
+      </div>
+      <span class="version">VERSION 2.0</span>
     </div>
   </nav>
 
-  <main>
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
 
-    <!-- HOME -->
+    <!-- DASHBOARD -->
     <section class="page active" id="home">
-      <div class="home-wrap">
-        <header class="page-heading">
-          <p>PREDITOR / PERSONAL SPACE</p>
-          <h1>Building my<br>own universe.</h1>
-          <p>Welcome to my digital world.</p>
-        </header>
 
-        <div class="now-card">
-          <div>
-            <strong>Currently focused on</strong>
-            <small>Building · Exploring · Creating</small>
-          </div>
-          <div class="equalizer">
-            <i></i><i></i><i></i><i></i><i></i>
-          </div>
+      <div class="welcome-row">
+        <div>
+          <div class="eyebrow"><span class="status-dot"></span> PERSONAL COMMAND CENTER</div>
+          <h1>Welcome to<br><span class="blue">your universe.</span></h1>
+          <p class="subheading">A digital space for ideas, creativity and everything you build.</p>
         </div>
+
+        <div class="date-widget">
+          <span id="clock">--:--</span>
+          <small id="date">LOADING DATE</small>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+
+        <article class="panel hero-panel">
+          <div class="panel-top">
+            <span>01 / IDENTITY</span>
+            <span class="panel-indicator">PERSONAL</span>
+          </div>
+
+          <div class="hero-symbol">P<span>.</span></div>
+
+          <h2>CREATE YOUR<br>OWN WORLD.</h2>
+          <p>Explore. Experiment. Create something different.</p>
+
+          <button class="action-button" data-open="projects">
+            EXPLORE PROJECTS <span>↗</span>
+          </button>
+        </article>
+
+        <article class="panel focus-panel">
+          <div class="panel-top">
+            <span>02 / CURRENT FOCUS</span>
+            <span>● ACTIVE</span>
+          </div>
+
+          <div class="focus-content">
+            <div class="focus-icon">✳</div>
+            <h3>Building<br>something new.</h3>
+            <p>Learning, creating and improving every day.</p>
+          </div>
+
+          <div class="focus-footer">
+            <span>STATUS</span>
+            <span class="blue">IN DEVELOPMENT</span>
+          </div>
+        </article>
+
+        <article class="panel music-panel">
+          <div class="panel-top">
+            <span>03 / SOUND SYSTEM</span>
+            <span>♫</span>
+          </div>
+
+          <div class="music-preview">
+            <div class="music-art">P<span>.</span></div>
+            <div>
+              <h3>MY FREQUENCY</h3>
+              <p>Personal Spotify collection</p>
+            </div>
+          </div>
+
+          <button class="action-button" data-open="music">
+            OPEN MUSIC <span>↗</span>
+          </button>
+        </article>
+
+        <article class="panel discord-panel">
+          <div class="panel-top">
+            <span>04 / SOCIAL CONNECTION</span>
+            <span>DISCORD</span>
+          </div>
+
+          <div class="discord-content">
+            <div class="discord-icon">◈</div>
+            <div>
+              <h3>LET'S CONNECT.</h3>
+              <p>madarauchiha19077</p>
+            </div>
+          </div>
+
+          <button class="action-button secondary-action" id="copyDiscord">
+            COPY USERNAME <span>↗</span>
+          </button>
+        </article>
+
+      </div>
+
+      <div class="bottom-note">
+        <span>PREDITOR / DIGITAL UNIVERSE</span>
+        <span>DESIGNED TO CREATE.</span>
       </div>
     </section>
 
     <!-- MUSIC -->
     <section class="page" id="music">
-      <header class="page-heading">
-        <h2>music.</h2>
-        <p>your sound. your atmosphere.</p>
-      </header>
+      <div class="page-heading">
+        <div class="eyebrow">PREDITOR / AUDIO SYSTEM</div>
+        <h1>Music<span class="blue">.</span></h1>
+        <p>Your sound. Your atmosphere.</p>
+      </div>
 
-      <div class="audio-player">
-        <div class="audio-top">
-          <span>PREDITOR / SPOTIFY</span>
-          <span class="audio-live">● CONNECTED</span>
+      <div class="music-feature panel">
+        <div class="music-feature-art">
+          <div class="feature-art-grid"></div>
+          <div class="feature-art-logo">P<span>.</span></div>
+          <span>PERSONAL COLLECTION</span>
         </div>
 
-        <div class="audio-art">
-          <div class="audio-art-inner">
-            <span>P.</span>
-            <small>PREDITOR SOUNDTRACK</small>
-          </div>
+        <div class="music-feature-info">
+          <div class="eyebrow">NOW IN ROTATION</div>
+          <h2>THE<br><span class="blue">SOUNDTRACK.</span></h2>
+          <p>Your personal collection, powered by Spotify.</p>
+          <span class="spotify-label">● SPOTIFY PLAYLIST</span>
+        </div>
+      </div>
+
+      <div class="panel playlist-panel">
+        <div class="panel-top">
+          <span>YOUR COLLECTION</span>
+          <span>SPOTIFY / 001</span>
         </div>
 
-        <div class="audio-track-info">
-          <div>
-            <h3>My Spotify Playlist</h3>
-            <p>YOUR PERSONAL COLLECTION</p>
-          </div>
-          <span class="audio-quality">SPOTIFY</span>
-        </div>
+        <h2>My playlist<span class="blue">.</span></h2>
+        <p class="playlist-description">Listen to your selected tracks below.</p>
 
-        <div class="spotify-embed">
-          <iframe
-            style="border-radius:12px"
-            src="https://open.spotify.com/embed/playlist/4gZlJKfLSPCDIxbEzpjfBT?utm_source=generator&theme=0"
-            width="100%"
-            height="352"
-            frameborder="0"
-            allowfullscreen=""
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy">
-          </iframe>
-        </div>
+        <iframe
+          class="spotify-player"
+          src="https://open.spotify.com/embed/playlist/4gZlJKfLSPCDIxbEzpjfBT?utm_source=generator&theme=0"
+          title="PREDITOR Spotify Playlist"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
 
-        <div class="audio-bottom">
-          <span>YOUR PLAYLIST</span>
-          <span>PREDITOR © 2026</span>
-        </div>
+        <a class="spotify-link"
+           href="https://open.spotify.com/playlist/4gZlJKfLSPCDIxbEzpjfBT"
+           target="_blank" rel="noopener">
+          OPEN SPOTIFY ↗
+        </a>
       </div>
     </section>
 
     <!-- PROJECTS -->
     <section class="page" id="projects">
-      <header class="page-heading">
-        <h2>projects.</h2>
-        <p>things I've built and things I'm building.</p>
-      </header>
+      <div class="page-heading">
+        <div class="eyebrow">PREDITOR / WORKSPACE</div>
+        <h1>Projects<span class="blue">.</span></h1>
+        <p>Things I'm building and exploring.</p>
+      </div>
 
-      <div class="project-card">
-        <span>01 / CURRENT PROJECT</span>
-        <h3>PREDITOR</h3>
-        <p>A personal digital space built with code and creativity.</p>
+      <div class="project-grid">
+        <article class="panel project-card">
+          <div class="project-number">01</div>
+          <div class="project-symbol">⌘</div>
+          <span>PERSONAL WEBSITE</span>
+          <h3>PREDITOR</h3>
+          <p>A personal digital universe built with code.</p>
+          <div class="project-status">● ACTIVE PROJECT</div>
+        </article>
+
+        <article class="panel project-card">
+          <div class="project-number">02</div>
+          <div class="project-symbol">✳</div>
+          <span>CREATIVE EXPERIMENT</span>
+          <h3>DIGITAL WORLDS</h3>
+          <p>Exploring new ideas and creative possibilities.</p>
+          <div class="project-status">● EXPLORING</div>
+        </article>
+
+        <article class="panel project-card">
+          <div class="project-number">03</div>
+          <div class="project-symbol">＋</div>
+          <span>UPCOMING</span>
+          <h3>NEXT PROJECT</h3>
+          <p>More ideas are on the way.</p>
+          <div class="project-status">● COMING SOON</div>
+        </article>
       </div>
     </section>
 
     <!-- JOURNAL -->
     <section class="page" id="journal">
-      <header class="page-heading">
-        <h2>journal.</h2>
-        <p>thoughts, ideas and experiences.</p>
-      </header>
+      <div class="page-heading">
+        <div class="eyebrow">PREDITOR / PERSONAL LOG</div>
+        <h1>Journal<span class="blue">.</span></h1>
+        <p>Thoughts, progress and ideas.</p>
+      </div>
 
-      <div class="project-card">
-        <span>01 / NOTE</span>
-        <h3>THE BEGINNING.</h3>
-        <p>Every great idea starts somewhere.</p>
+      <article class="panel journal-entry">
+        <div class="panel-top">
+          <span>ENTRY / 001</span>
+          <span>DECEMBER 2026</span>
+        </div>
+        <div class="entry-number">01</div>
+        <span class="eyebrow">THE BEGINNING</span>
+        <h2>EVERYTHING<br>STARTS SOMEWHERE.</h2>
+        <p>This is where ideas become experiments, experiments become projects, and projects become something real.</p>
+      </article>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="page" id="about">
+      <div class="page-heading">
+        <div class="eyebrow">PREDITOR / PROFILE</div>
+        <h1>About<span class="blue">.</span></h1>
+        <p>The person behind the interface.</p>
+      </div>
+
+      <div class="panel profile-panel">
+        <div class="large-avatar">P<span>.</span></div>
+        <div class="profile-details">
+          <span class="eyebrow">DIGITAL IDENTITY</span>
+          <h2>PREDITOR</h2>
+          <p>Interested in technology, gaming, creativity and building things from scratch.</p>
+          <div class="profile-tags">
+            <span>CREATIVE</span>
+            <span>TECH</span>
+            <span>GAMING</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel social-panel">
+        <div>
+          <span class="eyebrow">SOCIAL / DISCORD</span>
+          <h3>Find me online.</h3>
+          <p id="discordText">madarauchiha19077</p>
+        </div>
+        <button class="action-button" id="copyDiscord2">COPY ↗</button>
       </div>
     </section>
 
-    <!-- MORE -->
-    <section class="page" id="more">
-      <header class="page-heading">
-        <h2>more.</h2>
-        <p>a little more about this space.</p>
-      </header>
-
-      <div class="project-card">
-        <span>PREDITOR / INFO</span>
-        <h3>Designed to create.</h3>
-        <p>Personal portfolio · Digital experiments · 2026</p>
-      </div>
-    </section>
+    <footer class="site-footer">
+      <span>PREDITOR<span class="blue">.</span></span>
+      <span>PERSONAL DIGITAL UNIVERSE</span>
+      <span>© <span id="year"></span></span>
+    </footer>
 
   </main>
 
-  <footer>
-    <span>PREDITOR.</span>
-    <span>© <span id="year"></span></span>
-  </footer>
+  <div class="toast" id="toast">COPIED SUCCESSFULLY</div>
 
-  <script>
-    // PAGE NAVIGATION
-    const navButtons = document.querySelectorAll("[data-goto]");
-    const pages = document.querySelectorAll(".page");
-
-    navButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        const target = button.dataset.goto;
-
-        pages.forEach(page => {
-          page.classList.toggle("active", page.id === target);
-        });
-
-        document.querySelectorAll(".nav-btn").forEach(nav => {
-          nav.classList.toggle("active", nav.dataset.goto === target);
-        });
-
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    });
-
-    // FOOTER YEAR
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
-
+  <script src="script.js"></script>
 </body>
 </html>
