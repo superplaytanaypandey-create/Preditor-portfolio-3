@@ -436,3 +436,49 @@
 
 </body>
 </html>
+
+<!-- PREDITOR AI CHAT -->
+<div class="preditor-ai" id="preditorAI">
+
+  <button class="ai-launcher" id="aiLauncher" type="button">
+    <span class="ai-orb">P</span>
+    <span>PREDITOR AI</span>
+    <span class="ai-online"></span>
+  </button>
+
+  <section class="ai-window" id="aiWindow" hidden>
+
+    <header class="ai-header">
+      <div>
+        <strong>PREDITOR / AI</strong>
+        <p>Your intelligent creative assistant.</p>
+      </div>
+      <button id="aiClose" type="button" aria-label="Close chat">×</button>
+    </header>
+
+    <div class="ai-messages" id="aiMessages" aria-live="polite">
+      <div class="ai-message ai-bot">
+        <strong>PREDITOR AI</strong>
+        <p>Welcome. What are we building today?</p>
+      </div>
+    </div>
+
+    <form class="ai-form" id="aiForm">
+      <input
+        id="aiInput"
+        type="text"
+        placeholder="Ask PREDITOR anything..."
+        maxlength="4000"
+        autocomplete="off"
+        required
+      >
+      <button type="submit" id="aiSend">SEND ↗</button>
+    </form>
+
+    <footer class="ai-footer">
+      PREDITOR INTELLIGENCE SYSTEM
+    </footer>
+
+  </section>
+</div>
+<!-- END PREDITOR AI CHAT -->
