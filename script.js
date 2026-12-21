@@ -1,5 +1,5 @@
 /* =====================================
-   PREDITOR — MAIN SCRIPT
+   PREDITOR / P — SYSTEM SCRIPT
 ===================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const discordUsername = "madarauchiha19077";
 
-  /* PAGE NAVIGATION */
+  /* PAGE ENGINE */
 
   function openPage(pageName, updateHistory = true) {
 
@@ -25,10 +25,15 @@ document.addEventListener("DOMContentLoaded", () => {
     target.classList.add("active");
 
     navLinks.forEach(link => {
-      link.classList.toggle(
-        "active",
-        link.dataset.page === pageName
-      );
+      const isActive = link.dataset.page === pageName;
+
+      link.classList.toggle("active", isActive);
+
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
     });
 
     if (updateHistory) {
@@ -46,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }
 
-  /* NAVIGATION BUTTONS */
+  /* NAVIGATION */
 
   navLinks.forEach(link => {
 
@@ -56,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   });
 
-  /* HOME PAGE LOGO */
+  /* HOME LOGO */
 
   document.querySelectorAll("[data-home]").forEach(link => {
 
@@ -67,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   });
 
-  /* INTERNAL PAGE BUTTONS */
+  /* INTERNAL BUTTONS */
 
   document.querySelectorAll("[data-open]").forEach(button => {
 
@@ -77,14 +82,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   });
 
-  /* LIVE CLOCK AND DATE */
+  /* LIVE CLOCK */
 
   function updateClock() {
 
     const now = new Date();
 
-    const clock = document.getElementById("clock");
-    const date = document.getElementById("date");
+    const clock = document.getElementById("headerTime");
 
     if (clock) {
       clock.textContent = now.toLocaleTimeString(
@@ -92,20 +96,9 @@ document.addEventListener("DOMContentLoaded", () => {
         {
           hour: "2-digit",
           minute: "2-digit",
-          hour12: true
+          hour12: false
         }
       );
-    }
-
-    if (date) {
-      date.textContent = now.toLocaleDateString(
-        "en-IN",
-        {
-          day: "2-digit",
-          month: "short",
-          year: "numeric"
-        }
-      ).toUpperCase();
     }
 
   }
@@ -119,9 +112,9 @@ document.addEventListener("DOMContentLoaded", () => {
     element.textContent = new Date().getFullYear();
   });
 
-  /* TOAST */
+  /* TOAST NOTIFICATION */
 
-  let toastTimeout;
+  let toastTimer;
 
   function showToast(message) {
 
@@ -130,11 +123,11 @@ document.addEventListener("DOMContentLoaded", () => {
     toast.textContent = message;
     toast.classList.add("show");
 
-    clearTimeout(toastTimeout);
+    clearTimeout(toastTimer);
 
-    toastTimeout = setTimeout(() => {
+    toastTimer = setTimeout(() => {
       toast.classList.remove("show");
-    }, 2200);
+    }, 2300);
 
   }
 
@@ -144,29 +137,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
 
-      await navigator.clipboard.writeText(discordUsername);
+      if (navigator.clipboard && window.isSecureContext) {
+
+        await navigator.clipboard.writeText(discordUsername);
+
+      } else {
+
+        const input = document.createElement("textarea");
+
+        input.value = discordUsername;
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+
+        document.body.appendChild(input);
+        input.select();
+
+        const copied = document.execCommand("copy");
+
+        input.remove();
+
+        if (!copied) {
+          throw new Error("Copy failed");
+        }
+
+      }
 
       showToast("DISCORD USERNAME COPIED");
 
     } catch (error) {
 
-      const textArea = document.createElement("textarea");
-
-      textArea.value = discordUsername;
-      textArea.style.position = "fixed";
-      textArea.style.opacity = "0";
-
-      document.body.appendChild(textArea);
-      textArea.select();
-
-      try {
-        document.execCommand("copy");
-        showToast("DISCORD USERNAME COPIED");
-      } catch {
-        showToast("COPY FAILED — TRY MANUALLY");
-      }
-
-      textArea.remove();
+      showToast("COPY FAILED — TRY MANUALLY");
 
     }
 
@@ -185,7 +185,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   });
 
-  /* OPEN PAGE FROM URL */
+  /* LOAD CORRECT PAGE */
 
   const initialPage = location.hash.slice(1);
 
@@ -194,5 +194,13 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     openPage("home", false);
   }
+
+  /* SYSTEM READY */
+
+  console.log("%c PREDITOR / P ", 
+    "background:#fff;color:#000;padding:8px;font-weight:bold;"
+  );
+
+  console.log("FUTURE SYSTEM INITIALIZED.");
 
 });
